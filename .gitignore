@@ -1,0 +1,8 @@
+.env
+corpus/raw/
+corpus/provisions.json
+logs/
+cache/
+annotation/
+__pycache__/
+*.pyc
