@@ -20,13 +20,15 @@ model-call log are not distributed here.** The section
    a fixed vocabulary of node and edge types (the type graph). A rule says: if this pattern is
    present, rewrite it to that pattern, unless a forbidden pattern also holds, and only when
    the reader's context (age A, jurisdiction J) satisfies the rule's guard.
-2. **Certify.** A candidate is admitted only if the whole rule set stays terminating and
-   confluent. Termination comes from a global stratification rank computed once over all
-   candidates (cycles are broken by rejecting a minimum feedback vertex set). Confluence comes
+2. **Certify.** As specified, a candidate is admitted only if the whole rule set stays
+   terminating and confluent. The admission run reported in the paper checked incomplete
+   criteria, so its 31-rule library is admitted but not certified. The post-hoc audit
+   certifies the 6-rule and 19-rule sub-libraries (see Terminology). Termination comes from a global stratification rank computed once
+   over all candidates (cycles are broken by rejecting a minimum feedback vertex set). Confluence comes
    from critical-pair analysis with negative application conditions, checked over every
    context cell (each maximal region of age and jurisdiction on which the active rule set is
    constant), not only a sampled grid.
-3. **Repair.** A privacy notice is parsed into the same graph representation, the certified
+3. **Repair.** A privacy notice is parsed into the same graph representation, the deployed
    rules are applied to a normal form, and the result is realized back into edited sentences.
    A round-trip check re-parses the output. If a rule still fires, the document is flagged for
    review instead of being reported as compliant.
@@ -242,9 +244,10 @@ and `phase2_final_results_part3.py` (results), `phase2_recompute_tables_4_7_8.py
 
 - The offline pipeline is deterministic. Only the LLM calls (extraction, parsing in real
   mode, drafting, baselines) are not bit-reproducible.
-- The certification guarantee covers termination and confluence of the admitted rule set. It
-  does not establish that a rule faithfully states the law. An independent legal review of
-  rule fidelity is a separate step reported in the paper.
+- The certification guarantee covers termination and confluence of a rule set that passes the
+  checks under the complete criteria, as the 6-rule sub-library does. The 31-rule library was
+  admitted under incomplete criteria and is not covered by it. It does not establish that a rule faithfully states the law. An
+  independent legal review of rule fidelity is a separate step reported in the paper.
 - Statutory text is not legal advice, and repaired policies must be confirmed with counsel.
 
 
