@@ -1,0 +1,826 @@
+{
+  "derived_from": {
+    "cache_file": "cache/canonical_extraction_cache.jsonl",
+    "seed": 42,
+    "sample_n": 200,
+    "model": "gpt-oss-120b",
+    "prompt_version": "canonical (2026-09-20, ATTACH + 7 worked examples, k=3 topology refinement)",
+    "admission_config": "Full pipeline / edgefree-keep"
+  },
+  "LIB-FULL": {
+    "library_id": "LIB-FULL",
+    "sha256": "59a6b0ba12351b7a1f6948023cff4504ef7f8639edb5d2943b53baed57fefa45",
+    "n_rules": 31,
+    "rules": [
+      {
+        "name": "ReplaceIndefiniteRetentionWithBoundedDuration",
+        "content_hash": "47443c1b6dee27afb3933639efbea88acce5cf32fc4d8e5a6d288bc058d9151f",
+        "cache_hash": "3e21fc7ef541d7642ae0dfed0c72da0856fae9371dc323306c7aa940f6c7734b",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "Provision0_OptOutIdentifierRestriction",
+        "content_hash": "59aece82386be85988c2e75fd9b26a22681bddf22ad0234a5c9c1e3a4b18d58f",
+        "cache_hash": "34834434ef66b8991c5d5ea4207a362f304432ed5972bc30de8798c651a129dc",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "RequireParentalConsentForChildren",
+        "content_hash": "6d234a1d4bb79145a1807b23de8153ba3034561d50384fd1ca20a567a81a2db8",
+        "cache_hash": "ee6f3c4db2d23d86fb08075dde8c2eae817d37295d950b5244b1169c1df73063",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "InterpreterAssistanceRequirement",
+        "content_hash": "7799508da7e362554f4578a36e4a9b7335ae848e5ef6fe9ad67281dcf8c2891e",
+        "cache_hash": "72f41832a881857f4a4a0d1c42f5a8e295fd11dc1f65f786efacbcda29cf3c52",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "Under13ParentalConsentRequirement",
+        "content_hash": "84a9763dac0ecd8eb22ebcc6c5d17700cd88fc42fc8920d5053bd7e71dff71da",
+        "cache_hash": "901a48e0d7be452598c714657c291b9e0a84230e8ba18b00d1a25bb26354be72",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "RequireParentalConsentForChildProtection",
+        "content_hash": "955b5cb74d805d744270c9a1e2809e10c443f6f201442a41ce659126b176eee7",
+        "cache_hash": "6e4d6fc3d09f692f10828275a8f6481a1addec1d0c7c9d7f35efa8cc073aa721",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "Provision0",
+        "content_hash": "b1ccfb74badf69583b95870fecb3b3373f59a8736eeab9e7c1b14e8972bab7bf",
+        "cache_hash": "30ea81ef1d26de69f4ee787bb1a489b38209efa573796790f1d6a6aa76c5197e",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2_ContractorThirdPartySharingProhibition",
+        "content_hash": "017fa099566e439eda89c109940e110ea49fe728787e1e432330cadadf0b95e2",
+        "cache_hash": "7ce9630fe3a43a49f68fea89be57a6d27a99b1718ba8fbc128d0eada21655a76",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision4",
+        "content_hash": "1a2490f719af18c502c5c8628292897d082710a143cd6192a1311adacf349ceb",
+        "cache_hash": "cf030e0367b80db4495b35a289b3a36f82daab79619f95ef7bd6056b7e57699a",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "33b714c404f5c4a90ffb7828fe7e448da7c4891de3eb3d26b72d2d3e93c42ccc",
+        "cache_hash": "14ef44b3693825ca20edfdde345a451e2d5d236b79e5963d52396e4b836c398f",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision3",
+        "content_hash": "e477c6fddc4b07408eb10410afc84324d517c0e099c6a34910a53edf644d116d",
+        "cache_hash": "b1c950a9c68f54c49f4d1be549a95f2229bab478d90df40a18d44e1c944b1ae5",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "6b907952ebe4b4f225932dee0334b9618da9ac394c6e9899855ea9d971c32abb",
+        "cache_hash": "df90344290fa294245cfa9017d9ed7fc558368fcaa68a6e3a7265d0658dc4e80",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "StatuteOfLimitations_AdminAction",
+        "content_hash": "9db8f19ab63934788a6bace3665dae54ed661e28a6cc9d6a5639ae271776985e",
+        "cache_hash": "d9d6200cff99c8e737ceaf758669adae16e4a4fc7d8fd96a210a9ea1fd5d6a6c",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "c3bc3e4948b355647580e25568b4889dbd87384f7e66822ef6af9767f8d4a036",
+        "cache_hash": "d545c7aebdfafb4881c862cfa02e1c132fbb6b6d11fa5f319c60d751079e6170",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision4",
+        "content_hash": "1d274efd4422cb09cc59728d6bc870e170651c8a12f5afd25836a38d963bf3d4",
+        "cache_hash": "6e8d2800609f27748f37b3b42b1a454b2077c533a540b851b6923c86f21aa3ed",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "DeleteInfoWhenNoParentalConsent",
+        "content_hash": "3188e5d1696575695290a59966563be6e9830493254a18f7ee61ddf46986a393",
+        "cache_hash": "bf641f059e95135466b39a098f4fa1b61794e4be6bb9609a880ad19d99ad499c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "AddParentalConsentRequirementForChildAdoption",
+        "content_hash": "23e999bce96b7346ae1359eec1850737bc9fb8cfe30edcbcc35ae50d34b91a30",
+        "cache_hash": "5d70b8c66bc1dc34e4cc7eb7630f1ba1298de076f8cbe0d00ba240e1b73d1bd6",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "RequireParentalConsentForChildDataProcessing",
+        "content_hash": "35bab113cb9fc920f27b6f60a577e661d95385df274f720a98c10218f799eaf3",
+        "cache_hash": "812dd2cfdc40f6d28874001cf90afed8d938a21f8e445d71a47983dea3ada31b",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "AddParentalConsentForChildConsentProcess",
+        "content_hash": "54499e4f23ed10b402583689b5f63e9b037f1d28f8e061c55e61b36427913eec",
+        "cache_hash": "674d3e10a19e8777cad16fc34aa822a2bdc4e50b9b988dd379aa42cd4dac0c4a",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "Replace indefinite retention with bounded retention to comply with limitation on restrictions",
+        "content_hash": "75193b645534babe0b18cd68698513c3fdc2fba7c29256f968dded80814f0d74",
+        "cache_hash": "bd9dbd44c290257481f7c508e3513c3bf992b106a88bc9dc6f539ea6f1f50272",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "ProhibitDataSellingWithoutConsent",
+        "content_hash": "bf53fedb863eefffcb05318ccf56599bdcab71ef421b56857a5fc04e655fab30",
+        "cache_hash": "b9df734d11a6cb87705761ddca10af1ee9b88126e22142a0c4b65c908a113a15",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "Prohibit selling child data (UN)",
+        "content_hash": "48d0e8fdba86c14b460cc0654b65b85e4c417c7f1c98fc7308ea395c1639e81a",
+        "cache_hash": "9737e46d21336d47e9dc69deb47fab825e9a38315d5164c0b54241b81b8d221e",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "AddWithdrawalPermissionToConsentProcess",
+        "content_hash": "74ebc3fd78ee1e57b4fd086dd4f440fbfc66a2afddaef1ad41bdba0fb39cb487",
+        "cache_hash": "b7f25043eb3b914484d6568c9ddf74319216d512b1e0e23d9096fdd92bbe94f8",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "RecruitmentAgeBoundRule",
+        "content_hash": "bcdfac426f8fb808082c72afc0cb7952608fde3fde54e1ccaeb7e1df8e0e746b",
+        "cache_hash": "6432a3bdc15c24c4312f4a9c64c7bc8b33666966d40adb246cd3533ef322959a",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "ProhibitPersistentIdentifierSale",
+        "content_hash": "8913dbe8fe57dce11d41f1826d89196621b52cdc7986a701f9be0678424eb633",
+        "cache_hash": "219e4fa437f147056eecf1ba5cea5fc1ee4deca75dd98f1f8d207a41eeee3c98",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "RemoveParentalConsentWhenNotTargetedToChildren",
+        "content_hash": "17d6a892dc40549d745643cf24ff6cb04af002e00ae9c7792916d1f616f21049",
+        "cache_hash": "9b663135d36ac0ddbe526fea2c0bf7679b9e61de89e55f231db2a0685be7cf3c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Replace indefinite retention period with a bounded duration",
+        "content_hash": "33eb9ee1dd4c8d15e871fec30b9edaad6d7ee76746dece3f1bb30d80d7d8cec9",
+        "cache_hash": "860fdb73b04f3ea7acf3bccb83840de34c3c56305fd72a0c579199d4512eccf2",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "Provision2",
+        "content_hash": "ddd030d02f418324db87eab951301a08b72d601557d88423bfec5c8c03a655ec",
+        "cache_hash": "ea56a1a38effb9de9729e96a077f43595b01804ca748164bb70fbe13b7c72228",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Replace indefinite retention with a 30‑day bounded period after instrument deposit",
+        "content_hash": "e3fcf2ccba772f3744d94670193af7ce926657d31529d9b1496ed44a274e1770",
+        "cache_hash": "562737d0484b9d1718d5ee739cd66aca20b40171acf536fb05abfdb745d1b369",
+        "source_file": "OHCHR.txt"
+      },
+      {
+        "name": "OperatorCollectsPersistentIdentifierInternalUse_NoNotice",
+        "content_hash": "3e62a311cc627fa1a3ed097e14fffdef25bd758e6d2b70645b524f4949122af6",
+        "cache_hash": "98c27bbf59e5f83cd8499d3b7a664e583d0b58be115f309c603992bba2b2e090",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision 2",
+        "content_hash": "9ef661e94b9947d5da7be1d4a0499795543e33570dedf49143063b250dbbabbf",
+        "cache_hash": "5fe928faef3a81b3856606587270b8d2a72cffb380ad8333d02bcd43d7761dba",
+        "source_file": "OHCHR.txt"
+      }
+    ]
+  },
+  "LIB-GUARDED": {
+    "library_id": "LIB-GUARDED",
+    "sha256": "5a8fa39c172d6562842eb0a48c47314c06f80493c685300faefe21add7455606",
+    "n_rules": 18,
+    "rules": [
+      {
+        "name": "Provision0_OptOutIdentifierRestriction",
+        "content_hash": "59aece82386be85988c2e75fd9b26a22681bddf22ad0234a5c9c1e3a4b18d58f",
+        "cache_hash": "34834434ef66b8991c5d5ea4207a362f304432ed5972bc30de8798c651a129dc",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "RequireParentalConsentForChildren",
+        "content_hash": "6d234a1d4bb79145a1807b23de8153ba3034561d50384fd1ca20a567a81a2db8",
+        "cache_hash": "ee6f3c4db2d23d86fb08075dde8c2eae817d37295d950b5244b1169c1df73063",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Under13ParentalConsentRequirement",
+        "content_hash": "84a9763dac0ecd8eb22ebcc6c5d17700cd88fc42fc8920d5053bd7e71dff71da",
+        "cache_hash": "901a48e0d7be452598c714657c291b9e0a84230e8ba18b00d1a25bb26354be72",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision0",
+        "content_hash": "b1ccfb74badf69583b95870fecb3b3373f59a8736eeab9e7c1b14e8972bab7bf",
+        "cache_hash": "30ea81ef1d26de69f4ee787bb1a489b38209efa573796790f1d6a6aa76c5197e",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2_ContractorThirdPartySharingProhibition",
+        "content_hash": "017fa099566e439eda89c109940e110ea49fe728787e1e432330cadadf0b95e2",
+        "cache_hash": "7ce9630fe3a43a49f68fea89be57a6d27a99b1718ba8fbc128d0eada21655a76",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision4",
+        "content_hash": "1a2490f719af18c502c5c8628292897d082710a143cd6192a1311adacf349ceb",
+        "cache_hash": "cf030e0367b80db4495b35a289b3a36f82daab79619f95ef7bd6056b7e57699a",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "33b714c404f5c4a90ffb7828fe7e448da7c4891de3eb3d26b72d2d3e93c42ccc",
+        "cache_hash": "14ef44b3693825ca20edfdde345a451e2d5d236b79e5963d52396e4b836c398f",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision3",
+        "content_hash": "e477c6fddc4b07408eb10410afc84324d517c0e099c6a34910a53edf644d116d",
+        "cache_hash": "b1c950a9c68f54c49f4d1be549a95f2229bab478d90df40a18d44e1c944b1ae5",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "6b907952ebe4b4f225932dee0334b9618da9ac394c6e9899855ea9d971c32abb",
+        "cache_hash": "df90344290fa294245cfa9017d9ed7fc558368fcaa68a6e3a7265d0658dc4e80",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "StatuteOfLimitations_AdminAction",
+        "content_hash": "9db8f19ab63934788a6bace3665dae54ed661e28a6cc9d6a5639ae271776985e",
+        "cache_hash": "d9d6200cff99c8e737ceaf758669adae16e4a4fc7d8fd96a210a9ea1fd5d6a6c",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "c3bc3e4948b355647580e25568b4889dbd87384f7e66822ef6af9767f8d4a036",
+        "cache_hash": "d545c7aebdfafb4881c862cfa02e1c132fbb6b6d11fa5f319c60d751079e6170",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision4",
+        "content_hash": "1d274efd4422cb09cc59728d6bc870e170651c8a12f5afd25836a38d963bf3d4",
+        "cache_hash": "6e8d2800609f27748f37b3b42b1a454b2077c533a540b851b6923c86f21aa3ed",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "DeleteInfoWhenNoParentalConsent",
+        "content_hash": "3188e5d1696575695290a59966563be6e9830493254a18f7ee61ddf46986a393",
+        "cache_hash": "bf641f059e95135466b39a098f4fa1b61794e4be6bb9609a880ad19d99ad499c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "ProhibitDataSellingWithoutConsent",
+        "content_hash": "bf53fedb863eefffcb05318ccf56599bdcab71ef421b56857a5fc04e655fab30",
+        "cache_hash": "b9df734d11a6cb87705761ddca10af1ee9b88126e22142a0c4b65c908a113a15",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "ProhibitPersistentIdentifierSale",
+        "content_hash": "8913dbe8fe57dce11d41f1826d89196621b52cdc7986a701f9be0678424eb633",
+        "cache_hash": "219e4fa437f147056eecf1ba5cea5fc1ee4deca75dd98f1f8d207a41eeee3c98",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "RemoveParentalConsentWhenNotTargetedToChildren",
+        "content_hash": "17d6a892dc40549d745643cf24ff6cb04af002e00ae9c7792916d1f616f21049",
+        "cache_hash": "9b663135d36ac0ddbe526fea2c0bf7679b9e61de89e55f231db2a0685be7cf3c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2",
+        "content_hash": "ddd030d02f418324db87eab951301a08b72d601557d88423bfec5c8c03a655ec",
+        "cache_hash": "ea56a1a38effb9de9729e96a077f43595b01804ca748164bb70fbe13b7c72228",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "OperatorCollectsPersistentIdentifierInternalUse_NoNotice",
+        "content_hash": "3e62a311cc627fa1a3ed097e14fffdef25bd758e6d2b70645b524f4949122af6",
+        "cache_hash": "98c27bbf59e5f83cd8499d3b7a664e583d0b58be115f309c603992bba2b2e090",
+        "source_file": "coppa_16cfr312.txt"
+      }
+    ]
+  },
+  "LIB-GUARDED_filter": "mechanical/syntactic: Phi NOT identically True (jurisdiction is set, OR (age_op is set AND age is not None))",
+  "LIB-GUARDED_coverage": {
+    "host_coverage": "5/12",
+    "rule_coverage": "5/18"
+  },
+  "phi_audit": {
+    "n_identically_true": 13,
+    "n_gated": 18,
+    "flagged_caveat": "Both RequireParentalConsentForChildProtection and AddWithdrawalPermissionToConsentProcess (the 2 edge-free rules) are among the 13 identically-True rules. Several of the 13 (see analysis/task_audit_full.json / phase2_config.md Task-audit section) were extracted from OHCHR/UN CRC treaty text that appears unrelated to their stated obligation (e.g. a rule replacing indefinite retention with a 30-day duration was extracted from a treaty-ratification-timing clause, not a data-retention clause) -- a qualitative extraction-fidelity concern distinct from the mechanical Phi-gating question, surfaced but not acted on."
+  },
+  "LIB-FAITHFUL": {
+    "library_id": "LIB-FAITHFUL",
+    "sha256": "15bdf6afca1b986eda6920c4deebc88297756183f969580a5217ee259c81e58e",
+    "n_rules": 6,
+    "rules": [
+      {
+        "name": "RequireParentalConsentForChildren",
+        "content_hash": "6d234a1d4bb79145a1807b23de8153ba3034561d50384fd1ca20a567a81a2db8",
+        "cache_hash": "ee6f3c4db2d23d86fb08075dde8c2eae817d37295d950b5244b1169c1df73063",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Under13ParentalConsentRequirement",
+        "content_hash": "84a9763dac0ecd8eb22ebcc6c5d17700cd88fc42fc8920d5053bd7e71dff71da",
+        "cache_hash": "901a48e0d7be452598c714657c291b9e0a84230e8ba18b00d1a25bb26354be72",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision0",
+        "content_hash": "b1ccfb74badf69583b95870fecb3b3373f59a8736eeab9e7c1b14e8972bab7bf",
+        "cache_hash": "30ea81ef1d26de69f4ee787bb1a489b38209efa573796790f1d6a6aa76c5197e",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "StatuteOfLimitations_AdminAction",
+        "content_hash": "9db8f19ab63934788a6bace3665dae54ed661e28a6cc9d6a5639ae271776985e",
+        "cache_hash": "d9d6200cff99c8e737ceaf758669adae16e4a4fc7d8fd96a210a9ea1fd5d6a6c",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "DeleteInfoWhenNoParentalConsent",
+        "content_hash": "3188e5d1696575695290a59966563be6e9830493254a18f7ee61ddf46986a393",
+        "cache_hash": "bf641f059e95135466b39a098f4fa1b61794e4be6bb9609a880ad19d99ad499c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2",
+        "content_hash": "ddd030d02f418324db87eab951301a08b72d601557d88423bfec5c8c03a655ec",
+        "cache_hash": "ea56a1a38effb9de9729e96a077f43595b01804ca748164bb70fbe13b7c72228",
+        "source_file": "coppa_16cfr312.txt"
+      }
+    ],
+    "membership_source": "EXTERNAL EXPERT AUDIT (the expert reviewer, independent judicial expert), NOT a pipeline computation -- docs/fidelity_audit_filled.csv",
+    "definition": "supported_by_span == yes AND guard_correct != no",
+    "coverage": {
+      "original_hosts": {
+        "host": "1/12",
+        "rule": "2/6",
+        "struct_all": "10/12",
+        "struct_nonef": "10/12"
+      },
+      "canonical_hosts": {
+        "host": "2/12",
+        "rule": "4/6",
+        "struct_all": "11/12",
+        "struct_nonef": "11/12"
+      }
+    }
+  },
+  "LIB-FAITHFUL-P": {
+    "library_id": "LIB-FAITHFUL-P",
+    "sha256": "520967f098f075eb7a82c0e0ad4c225870052e12fdb6c37abf39e88145c6f0f9",
+    "n_rules": 13,
+    "rules": [
+      {
+        "name": "Provision0_OptOutIdentifierRestriction",
+        "content_hash": "59aece82386be85988c2e75fd9b26a22681bddf22ad0234a5c9c1e3a4b18d58f",
+        "cache_hash": "34834434ef66b8991c5d5ea4207a362f304432ed5972bc30de8798c651a129dc",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "RequireParentalConsentForChildren",
+        "content_hash": "6d234a1d4bb79145a1807b23de8153ba3034561d50384fd1ca20a567a81a2db8",
+        "cache_hash": "ee6f3c4db2d23d86fb08075dde8c2eae817d37295d950b5244b1169c1df73063",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Under13ParentalConsentRequirement",
+        "content_hash": "84a9763dac0ecd8eb22ebcc6c5d17700cd88fc42fc8920d5053bd7e71dff71da",
+        "cache_hash": "901a48e0d7be452598c714657c291b9e0a84230e8ba18b00d1a25bb26354be72",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision0",
+        "content_hash": "b1ccfb74badf69583b95870fecb3b3373f59a8736eeab9e7c1b14e8972bab7bf",
+        "cache_hash": "30ea81ef1d26de69f4ee787bb1a489b38209efa573796790f1d6a6aa76c5197e",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2_ContractorThirdPartySharingProhibition",
+        "content_hash": "017fa099566e439eda89c109940e110ea49fe728787e1e432330cadadf0b95e2",
+        "cache_hash": "7ce9630fe3a43a49f68fea89be57a6d27a99b1718ba8fbc128d0eada21655a76",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision4",
+        "content_hash": "1a2490f719af18c502c5c8628292897d082710a143cd6192a1311adacf349ceb",
+        "cache_hash": "cf030e0367b80db4495b35a289b3a36f82daab79619f95ef7bd6056b7e57699a",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision3",
+        "content_hash": "e477c6fddc4b07408eb10410afc84324d517c0e099c6a34910a53edf644d116d",
+        "cache_hash": "b1c950a9c68f54c49f4d1be549a95f2229bab478d90df40a18d44e1c944b1ae5",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "6b907952ebe4b4f225932dee0334b9618da9ac394c6e9899855ea9d971c32abb",
+        "cache_hash": "df90344290fa294245cfa9017d9ed7fc558368fcaa68a6e3a7265d0658dc4e80",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "StatuteOfLimitations_AdminAction",
+        "content_hash": "9db8f19ab63934788a6bace3665dae54ed661e28a6cc9d6a5639ae271776985e",
+        "cache_hash": "d9d6200cff99c8e737ceaf758669adae16e4a4fc7d8fd96a210a9ea1fd5d6a6c",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "DeleteInfoWhenNoParentalConsent",
+        "content_hash": "3188e5d1696575695290a59966563be6e9830493254a18f7ee61ddf46986a393",
+        "cache_hash": "bf641f059e95135466b39a098f4fa1b61794e4be6bb9609a880ad19d99ad499c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "RemoveParentalConsentWhenNotTargetedToChildren",
+        "content_hash": "17d6a892dc40549d745643cf24ff6cb04af002e00ae9c7792916d1f616f21049",
+        "cache_hash": "9b663135d36ac0ddbe526fea2c0bf7679b9e61de89e55f231db2a0685be7cf3c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2",
+        "content_hash": "ddd030d02f418324db87eab951301a08b72d601557d88423bfec5c8c03a655ec",
+        "cache_hash": "ea56a1a38effb9de9729e96a077f43595b01804ca748164bb70fbe13b7c72228",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "OperatorCollectsPersistentIdentifierInternalUse_NoNotice",
+        "content_hash": "3e62a311cc627fa1a3ed097e14fffdef25bd758e6d2b70645b524f4949122af6",
+        "cache_hash": "98c27bbf59e5f83cd8499d3b7a664e583d0b58be115f309c603992bba2b2e090",
+        "source_file": "coppa_16cfr312.txt"
+      }
+    ],
+    "membership_source": "EXTERNAL EXPERT AUDIT (the expert reviewer, independent judicial expert), NOT a pipeline computation -- docs/fidelity_audit_filled.csv",
+    "definition": "supported_by_span in (yes, partial) AND guard_correct != no (lenient variant of LIB-FAITHFUL)",
+    "coverage": {
+      "original_hosts": {
+        "host": "5/12",
+        "rule": "4/13",
+        "struct_all": "11/12",
+        "struct_nonef": "11/12"
+      },
+      "canonical_hosts": {
+        "host": "6/12",
+        "rule": "6/13",
+        "struct_all": "12/12",
+        "struct_nonef": "12/12"
+      }
+    }
+  },
+  "pending_clarification": {
+    "rule_content_hash": "7799508da7e362554f4578a36e4a9b7335ae848e5ef6fe9ad67281dcf8c2891e",
+    "rule_name": "InterpreterAssistanceRequirement",
+    "issue": "supported_by_span=yes in the file, but the reviewer note says the recasting to consent-granted DataProcessing is not supported -- being queried with the reviewer, not recoded.",
+    "effect_on_LIB-FAITHFUL_LIB-FAITHFUL-P": "NONE -- guard_correct=no for this row (it is one of the 13 unconditional/ungated rules) excludes it from both libraries regardless of how supported_by_span is ultimately resolved."
+  },
+  "LIB-FAITHFUL-P-v2": {
+    "library_id": "LIB-FAITHFUL-P-v2",
+    "sha256": "59d44de9a7c2f54a2a2c0bad99deb95462849bc7c86ab4b8f5b89a974d6a6129",
+    "n_rules": 8,
+    "membership_source": "EXTERNAL EXPERT AUDIT (the expert reviewer, independent judicial expert), RE-VERIFIED AGAINST TASK I'S REWRITTEN TEMPLATES -- docs/fidelity_recheck_filled.xlsx (analysis/fidelity_recheck.csv, seed=7). Supersedes LIB-FAITHFUL-P (13 rules) for any use where the REWRITTEN (notice-sentence) templates are what gets deployed -- the original LIB-FAITHFUL-P audit verified the OLD drafter-instruction template strings, which are no longer what CP-GTR emits.",
+    "definition": "Same rule as LIB-FAITHFUL-P: supported_by_span in (yes, partial) AND guard_correct != no -- applied to the expert reviewer's FRESH verdicts (6 of 13 rules re-judged; 5 dropped to 'no' support for the new template's claim, 1 to 'partial'). guard_correct is 'n-a' for all 13 rules, so it never gates here.",
+    "superseded": "LIB-FAITHFUL-P",
+    "dropped_from_LIB-FAITHFUL-P": [
+      {
+        "name": "Provision4",
+        "content_hash": "1a2490f719af18c502c5c8628292897d082710a143cd6192a1311adacf349ceb",
+        "fresh_classification": "no",
+        "notes": "Fresh judgement: The source text is about defining child-directed websites based on outbound links. It has absolutely nothing to do with selling data to third parties. No support."
+      },
+      {
+        "name": "Provision3",
+        "content_hash": "e477c6fddc4b07408eb10410afc84324d517c0e099c6a34910a53edf644d116d",
+        "fresh_classification": "no",
+        "notes": "Fresh judgement: The source text restricts visibility to an indefinite *number of users*, not data retention for an indefinite *duration of time*. The source does not support the new sentence."
+      },
+      {
+        "name": "StatuteOfLimitations_AdminAction",
+        "content_hash": "9db8f19ab63934788a6bace3665dae54ed661e28a6cc9d6a5639ae271776985e",
+        "fresh_classification": "no",
+        "notes": "Fresh judgement: The source text is about the five-year statute of limitations for administrative actions. It does not address data retention periods at all. No support."
+      },
+      {
+        "name": "Provision2",
+        "content_hash": "ddd030d02f418324db87eab951301a08b72d601557d88423bfec5c8c03a655ec",
+        "fresh_classification": "no",
+        "notes": "Fresh judgement: The source text discusses referring operators to the Commission for violating guidelines. It does not mention selling data to third parties. No support."
+      },
+      {
+        "name": "OperatorCollectsPersistentIdentifierInternalUse_NoNotice",
+        "content_hash": "3e62a311cc627fa1a3ed097e14fffdef25bd758e6d2b70645b524f4949122af6",
+        "fresh_classification": "no",
+        "notes": "Fresh judgement: The source text provides an exception to notice requirements for internal operations but does not explicitly prohibit selling or sharing the identifier. The new sentence makes a policy commitment not supported by this text."
+      }
+    ],
+    "rules": [
+      {
+        "name": "Provision0_OptOutIdentifierRestriction",
+        "content_hash": "59aece82386be85988c2e75fd9b26a22681bddf22ad0234a5c9c1e3a4b18d58f",
+        "cache_hash": "34834434ef66b8991c5d5ea4207a362f304432ed5972bc30de8798c651a129dc",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "RequireParentalConsentForChildren",
+        "content_hash": "6d234a1d4bb79145a1807b23de8153ba3034561d50384fd1ca20a567a81a2db8",
+        "cache_hash": "ee6f3c4db2d23d86fb08075dde8c2eae817d37295d950b5244b1169c1df73063",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Under13ParentalConsentRequirement",
+        "content_hash": "84a9763dac0ecd8eb22ebcc6c5d17700cd88fc42fc8920d5053bd7e71dff71da",
+        "cache_hash": "901a48e0d7be452598c714657c291b9e0a84230e8ba18b00d1a25bb26354be72",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision0",
+        "content_hash": "b1ccfb74badf69583b95870fecb3b3373f59a8736eeab9e7c1b14e8972bab7bf",
+        "cache_hash": "30ea81ef1d26de69f4ee787bb1a489b38209efa573796790f1d6a6aa76c5197e",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2_ContractorThirdPartySharingProhibition",
+        "content_hash": "017fa099566e439eda89c109940e110ea49fe728787e1e432330cadadf0b95e2",
+        "cache_hash": "7ce9630fe3a43a49f68fea89be57a6d27a99b1718ba8fbc128d0eada21655a76",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "6b907952ebe4b4f225932dee0334b9618da9ac394c6e9899855ea9d971c32abb",
+        "cache_hash": "df90344290fa294245cfa9017d9ed7fc558368fcaa68a6e3a7265d0658dc4e80",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "DeleteInfoWhenNoParentalConsent",
+        "content_hash": "3188e5d1696575695290a59966563be6e9830493254a18f7ee61ddf46986a393",
+        "cache_hash": "bf641f059e95135466b39a098f4fa1b61794e4be6bb9609a880ad19d99ad499c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "RemoveParentalConsentWhenNotTargetedToChildren",
+        "content_hash": "17d6a892dc40549d745643cf24ff6cb04af002e00ae9c7792916d1f616f21049",
+        "cache_hash": "9b663135d36ac0ddbe526fea2c0bf7679b9e61de89e55f231db2a0685be7cf3c",
+        "source_file": "coppa_16cfr312.txt"
+      }
+    ],
+    "coverage": {
+      "final_hosts_v4": {
+        "host": "3/12",
+        "rule": "5/8",
+        "struct_all": "11/12",
+        "struct_nonef": "11/12"
+      }
+    }
+  },
+  "LIB-FAITHFUL-v2": {
+    "library_id": "LIB-FAITHFUL-v2",
+    "sha256": "b3bc95ff154fb11584e4f2706948c2b74f8e9d091a9038fd4d58bc9ca19871b3",
+    "n_rules": 4,
+    "membership_source": "EXTERNAL EXPERT AUDIT (the expert reviewer), RE-VERIFIED AGAINST TASK I'S REWRITTEN TEMPLATES -- docs/fidelity_recheck_filled.xlsx. Supersedes LIB-FAITHFUL (6 rules) for any use where the rewritten templates are what gets deployed.",
+    "definition": "Same rule as LIB-FAITHFUL: supported_by_span == yes AND guard_correct != no -- applied to fresh verdicts. Of LIB-FAITHFUL's original 6 rules, 2 (StatuteOfLimitations_AdminAction, Provision2) were re-judged 'no' support for the new template's claim and dropped; the other 4 are unchanged.",
+    "superseded": "LIB-FAITHFUL",
+    "limitation": "Only the 13 rules that were also LIB-FAITHFUL-P members were re-checked (analysis/fidelity_recheck.csv). The other 18 of LIB-FULL's 31 rules retain their ORIGINAL (pre-Task-I-template) fidelity verdicts -- they were never candidates for LIB-FAITHFUL/LIB-FAITHFUL-P either way (supported_by_span was already 'no' or 'partial'-excluded for them under the strict rule, or they're simply outside both libraries' definitions), so this doesn't affect membership here, but it IS a real limitation on how much of LIB-FULL has been re-verified against the new templates.",
+    "dropped_from_LIB-FAITHFUL": [
+      {
+        "name": "StatuteOfLimitations_AdminAction",
+        "content_hash": "9db8f19ab63934788a6bace3665dae54ed661e28a6cc9d6a5639ae271776985e",
+        "fresh_classification": "no",
+        "notes": "Fresh judgement: The source text is about the five-year statute of limitations for administrative actions. It does not address data retention periods at all. No support."
+      },
+      {
+        "name": "Provision2",
+        "content_hash": "ddd030d02f418324db87eab951301a08b72d601557d88423bfec5c8c03a655ec",
+        "fresh_classification": "no",
+        "notes": "Fresh judgement: The source text discusses referring operators to the Commission for violating guidelines. It does not mention selling data to third parties. No support."
+      }
+    ],
+    "rules": [
+      {
+        "name": "RequireParentalConsentForChildren",
+        "content_hash": "6d234a1d4bb79145a1807b23de8153ba3034561d50384fd1ca20a567a81a2db8",
+        "cache_hash": "ee6f3c4db2d23d86fb08075dde8c2eae817d37295d950b5244b1169c1df73063",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Under13ParentalConsentRequirement",
+        "content_hash": "84a9763dac0ecd8eb22ebcc6c5d17700cd88fc42fc8920d5053bd7e71dff71da",
+        "cache_hash": "901a48e0d7be452598c714657c291b9e0a84230e8ba18b00d1a25bb26354be72",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision0",
+        "content_hash": "b1ccfb74badf69583b95870fecb3b3373f59a8736eeab9e7c1b14e8972bab7bf",
+        "cache_hash": "30ea81ef1d26de69f4ee787bb1a489b38209efa573796790f1d6a6aa76c5197e",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "DeleteInfoWhenNoParentalConsent",
+        "content_hash": "3188e5d1696575695290a59966563be6e9830493254a18f7ee61ddf46986a393",
+        "cache_hash": "bf641f059e95135466b39a098f4fa1b61794e4be6bb9609a880ad19d99ad499c",
+        "source_file": "coppa_16cfr312.txt"
+      }
+    ]
+  },
+  "LIB-FULL-v2": {
+    "library_id": "LIB-FULL-v2",
+    "sha256": "5a8fa39c172d6562842eb0a48c47314c06f80493c685300faefe21add7455606",
+    "n_rules": 18,
+    "membership_source": "EXTERNAL EXPERT REVIEW (the expert reviewer, independent judicial expert) -- annotation/guard_verification_workbook_filled.xlsx. All 13 unconditional (Phi always-True) rules in LIB-FULL reviewed for a derivable context guard; his verdict was NOT 'guard them' but 'remove all thirteen' -- their cited UN CRC source provisions do not support their claimed data-privacy subject at all (e.g. a retention rule sourced from military-recruitment-age text), so no guard is legitimately derivable and attaching one anyway would make an unfaithful rule LOOK audited.",
+    "definition": "LIB-FULL (31 rules) minus the 13 unconditional rules A recommended removing outright. No replacement rules added -- see this file's own module docstring for the separate, out-of-scope rule-authoring task his review also identified (6 of the 13 rules' underlying behaviours are legitimate but need re-deriving from GDPR Arts. 5(1)(e)/7(3)/13(2)(a), 16 C.F.R. Sec.312.10, Cal. Civ. Code Sec.1798.120(c) instead of their current UN CRC citations).",
+    "superseded": "LIB-FULL",
+    "removed_from_LIB-FULL": [
+      {
+        "name": "ReplaceIndefiniteRetentionWithBoundedDuration",
+        "content_hash": "47443c1b6dee27afb3933639efbea88acce5cf32fc4d8e5a6d288bc058d9151f",
+        "notes": "Source is a generic limitation clause on a right; no retention content, no scope. Bounded retention is legitimate for every reader (GDPR Art. 5(1)(e) and 13(2)(a) apply at any age), so running it unconditionally does not create over-requirement. That makes the behaviour worth keeping, but it should be re-derived from those provisions (and 16 CFR 312.10 for US children) rather than kept under this citation."
+      },
+      {
+        "name": "InterpreterAssistanceRequirement",
+        "content_hash": "7799508da7e362554f4578a36e4a9b7335ae848e5ef6fe9ad67281dcf8c2891e",
+        "notes": "This is the one partial exception. The source does carry a real condition ('if the child cannot understand or speak the language used'), and the fidelity note says so. But it is a right in juvenile criminal proceedings (CRC Art. 40(2)(b)(vi)), and the rule recasts it as consent-granted data processing, which the source does not support. Attaching the language condition would make the rule look well-guarded while leaving its subject wrong. If plain-language or accessible notices matter to you, source that from GDPR Art. 12 / ICO AADC Standard 4 instead."
+      },
+      {
+        "name": "RequireParentalConsentForChildProtection",
+        "content_hash": "955b5cb74d805d744270c9a1e2809e10c443f6f201442a41ce659126b176eee7",
+        "notes": "Source (CRC Art. 3(2)) is a general duty of protection that names parents' rights and duties; it says nothing about consent to data processing. The text is about children, so a 'child' scope is visible, but that is not the rule's condition: nothing in it says when parental consent to processing is required. Imposes parental consent on every reader, including adults and teenagers who can consent themselves; this is the rule behind the over-requirement you measured. The behaviour belongs in correctly sourced rules conditioned per jurisdiction (GDPR Art. 8 / UK DPA s.9 / COPPA 312.5), not in this one."
+      },
+      {
+        "name": "AddParentalConsentRequirementForChildAdoption",
+        "content_hash": "23e999bce96b7346ae1359eec1850737bc9fb8cfe30edcbcc35ae50d34b91a30",
+        "notes": "Source (CRC Art. 21(a)) governs judicial adoption and is itself conditional ('if required'). A condition exists in the text, but it is an adoption condition, and importing it would still model adoption as data consent. The rule is also unconditional where the source is not. Imposes parental consent on every reader, including adults and teenagers who can consent themselves; this is the rule behind the over-requirement you measured. The behaviour belongs in correctly sourced rules conditioned per jurisdiction (GDPR Art. 8 / UK DPA s.9 / COPPA 312.5), not in this one."
+      },
+      {
+        "name": "RequireParentalConsentForChildDataProcessing",
+        "content_hash": "35bab113cb9fc920f27b6f60a577e661d95385df274f720a98c10218f799eaf3",
+        "notes": "Source (CRC Art. 2(2)) concerns discrimination based on parents' status. The template's own rationale ('protecting the child from discrimination based on parental status') shows the mismatch. Imposes parental consent on every reader, including adults and teenagers who can consent themselves; this is the rule behind the over-requirement you measured. The behaviour belongs in correctly sourced rules conditioned per jurisdiction (GDPR Art. 8 / UK DPA s.9 / COPPA 312.5), not in this one."
+      },
+      {
+        "name": "AddParentalConsentForChildConsentProcess",
+        "content_hash": "54499e4f23ed10b402583689b5f63e9b037f1d28f8e061c55e61b36427913eec",
+        "notes": "Source (CRC Art. 6) is the right to life. The words 'child' and 'right' are the only overlap; no data-protection content and no derivable consent threshold. Imposes parental consent on every reader, including adults and teenagers who can consent themselves; this is the rule behind the over-requirement you measured. The behaviour belongs in correctly sourced rules conditioned per jurisdiction (GDPR Art. 8 / UK DPA s.9 / COPPA 312.5), not in this one."
+      },
+      {
+        "name": "Replace indefinite retention with bounded retention to comply with limitation on restrictions",
+        "content_hash": "75193b645534babe0b18cd68698513c3fdc2fba7c29256f968dded80814f0d74",
+        "notes": "Source (ICCPR-style limitation clause) concerns restrictions on rights generally; no retention content and no age or country scope. Bounded retention is legitimate for every reader (GDPR Art. 5(1)(e) and 13(2)(a) apply at any age), so running it unconditionally does not create over-requirement. That makes the behaviour worth keeping, but it should be re-derived from those provisions (and 16 CFR 312.10 for US children) rather than kept under this citation."
+      },
+      {
+        "name": "Prohibit selling child data (UN)",
+        "content_hash": "48d0e8fdba86c14b460cc0654b65b85e4c417c7f1c98fc7308ea395c1639e81a",
+        "notes": "Closest of the thirteen to a defensible reading: CRC Art. 36 (other forms of exploitation) is broad enough that commercial exploitation of children's data could be argued under it, and its scope is 'the child' (under 18 under CRC Art. 1). I still would not derive a guard from it. It states no data rule, so the condition would come from the rule-writer, not the text; the US has not ratified the CRC; and an under-18 sale ban does not match any of the codebook's actual thresholds. Keep the principle as background rationale if useful, but ground the operative rule in CCPA/COPPA."
+      },
+      {
+        "name": "AddWithdrawalPermissionToConsentProcess",
+        "content_hash": "74ebc3fd78ee1e57b4fd086dd4f440fbfc66a2afddaef1ad41bdba0fb39cb487",
+        "notes": "Source (CRC Art. 40 'privacy at all stages of the proceedings') is privacy in criminal proceedings, not consent withdrawal. A withdrawal right is correct for consent-based processing at any age (GDPR Art. 7(3)), so the behaviour is harmless unconditionally, but it should be re-derived from Art. 7(3)."
+      },
+      {
+        "name": "RecruitmentAgeBoundRule",
+        "content_hash": "bcdfac426f8fb808082c72afc0cb7952608fde3fde54e1ccaeb7e1df8e0e746b",
+        "notes": "Source (OPAC Art. 3, military recruitment ages 15-18). The template would write recruitment-age language into a retention clause; this is output-corrupting, not merely mis-sourced. Remove with no replacement from this source."
+      },
+      {
+        "name": "Replace indefinite retention period with a bounded duration",
+        "content_hash": "33eb9ee1dd4c8d15e871fec30b9edaad6d7ee76746dece3f1bb30d80d7d8cec9",
+        "notes": "Source concerns State reports to the Committee; 'sufficient information' was read as a retention-detail requirement. Bounded retention is legitimate for every reader (GDPR Art. 5(1)(e) and 13(2)(a) apply at any age), so running it unconditionally does not create over-requirement. That makes the behaviour worth keeping, but it should be re-derived from those provisions (and 16 CFR 312.10 for US children) rather than kept under this citation."
+      },
+      {
+        "name": "Replace indefinite retention with a 30‑day bounded period after instrument deposit",
+        "content_hash": "e3fcf2ccba772f3744d94670193af7ce926657d31529d9b1496ed44a274e1770",
+        "notes": "Source is the treaty's entry-into-force clause; the '30 days' is the ratification lag. It inserts an arbitrary 30-day retention period into notices, which is a factual claim about the operator's practice that nothing supports. Harmful even though it looks like good retention text."
+      },
+      {
+        "name": "Provision 2",
+        "content_hash": "9ef661e94b9947d5da7be1d4a0499795543e33570dedf49143063b250dbbabbf",
+        "notes": "'Reservation' here is a treaty-law term (a State's opt-out from a provision); the rule treats it as a data sale. No data content, no scope. A no-sale default is a globally higher protection and would not trigger over-requirement, but the correct sources are CCPA 1798.120(c) (with its opt-in ages) and COPPA; re-derive from those."
+      }
+    ],
+    "rules": [
+      {
+        "name": "Provision0_OptOutIdentifierRestriction",
+        "content_hash": "59aece82386be85988c2e75fd9b26a22681bddf22ad0234a5c9c1e3a4b18d58f",
+        "cache_hash": "34834434ef66b8991c5d5ea4207a362f304432ed5972bc30de8798c651a129dc",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "RequireParentalConsentForChildren",
+        "content_hash": "6d234a1d4bb79145a1807b23de8153ba3034561d50384fd1ca20a567a81a2db8",
+        "cache_hash": "ee6f3c4db2d23d86fb08075dde8c2eae817d37295d950b5244b1169c1df73063",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Under13ParentalConsentRequirement",
+        "content_hash": "84a9763dac0ecd8eb22ebcc6c5d17700cd88fc42fc8920d5053bd7e71dff71da",
+        "cache_hash": "901a48e0d7be452598c714657c291b9e0a84230e8ba18b00d1a25bb26354be72",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision0",
+        "content_hash": "b1ccfb74badf69583b95870fecb3b3373f59a8736eeab9e7c1b14e8972bab7bf",
+        "cache_hash": "30ea81ef1d26de69f4ee787bb1a489b38209efa573796790f1d6a6aa76c5197e",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2_ContractorThirdPartySharingProhibition",
+        "content_hash": "017fa099566e439eda89c109940e110ea49fe728787e1e432330cadadf0b95e2",
+        "cache_hash": "7ce9630fe3a43a49f68fea89be57a6d27a99b1718ba8fbc128d0eada21655a76",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision4",
+        "content_hash": "1a2490f719af18c502c5c8628292897d082710a143cd6192a1311adacf349ceb",
+        "cache_hash": "cf030e0367b80db4495b35a289b3a36f82daab79619f95ef7bd6056b7e57699a",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "33b714c404f5c4a90ffb7828fe7e448da7c4891de3eb3d26b72d2d3e93c42ccc",
+        "cache_hash": "14ef44b3693825ca20edfdde345a451e2d5d236b79e5963d52396e4b836c398f",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision3",
+        "content_hash": "e477c6fddc4b07408eb10410afc84324d517c0e099c6a34910a53edf644d116d",
+        "cache_hash": "b1c950a9c68f54c49f4d1be549a95f2229bab478d90df40a18d44e1c944b1ae5",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "6b907952ebe4b4f225932dee0334b9618da9ac394c6e9899855ea9d971c32abb",
+        "cache_hash": "df90344290fa294245cfa9017d9ed7fc558368fcaa68a6e3a7265d0658dc4e80",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "StatuteOfLimitations_AdminAction",
+        "content_hash": "9db8f19ab63934788a6bace3665dae54ed661e28a6cc9d6a5639ae271776985e",
+        "cache_hash": "d9d6200cff99c8e737ceaf758669adae16e4a4fc7d8fd96a210a9ea1fd5d6a6c",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision1",
+        "content_hash": "c3bc3e4948b355647580e25568b4889dbd87384f7e66822ef6af9767f8d4a036",
+        "cache_hash": "d545c7aebdfafb4881c862cfa02e1c132fbb6b6d11fa5f319c60d751079e6170",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "Provision4",
+        "content_hash": "1d274efd4422cb09cc59728d6bc870e170651c8a12f5afd25836a38d963bf3d4",
+        "cache_hash": "6e8d2800609f27748f37b3b42b1a454b2077c533a540b851b6923c86f21aa3ed",
+        "source_file": "ccpa_civ_1798.txt"
+      },
+      {
+        "name": "DeleteInfoWhenNoParentalConsent",
+        "content_hash": "3188e5d1696575695290a59966563be6e9830493254a18f7ee61ddf46986a393",
+        "cache_hash": "bf641f059e95135466b39a098f4fa1b61794e4be6bb9609a880ad19d99ad499c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "ProhibitDataSellingWithoutConsent",
+        "content_hash": "bf53fedb863eefffcb05318ccf56599bdcab71ef421b56857a5fc04e655fab30",
+        "cache_hash": "b9df734d11a6cb87705761ddca10af1ee9b88126e22142a0c4b65c908a113a15",
+        "source_file": "uk_aadc2.txt"
+      },
+      {
+        "name": "ProhibitPersistentIdentifierSale",
+        "content_hash": "8913dbe8fe57dce11d41f1826d89196621b52cdc7986a701f9be0678424eb633",
+        "cache_hash": "219e4fa437f147056eecf1ba5cea5fc1ee4deca75dd98f1f8d207a41eeee3c98",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "RemoveParentalConsentWhenNotTargetedToChildren",
+        "content_hash": "17d6a892dc40549d745643cf24ff6cb04af002e00ae9c7792916d1f616f21049",
+        "cache_hash": "9b663135d36ac0ddbe526fea2c0bf7679b9e61de89e55f231db2a0685be7cf3c",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "Provision2",
+        "content_hash": "ddd030d02f418324db87eab951301a08b72d601557d88423bfec5c8c03a655ec",
+        "cache_hash": "ea56a1a38effb9de9729e96a077f43595b01804ca748164bb70fbe13b7c72228",
+        "source_file": "coppa_16cfr312.txt"
+      },
+      {
+        "name": "OperatorCollectsPersistentIdentifierInternalUse_NoNotice",
+        "content_hash": "3e62a311cc627fa1a3ed097e14fffdef25bd758e6d2b70645b524f4949122af6",
+        "cache_hash": "98c27bbf59e5f83cd8499d3b7a664e583d0b58be115f309c603992bba2b2e090",
+        "source_file": "coppa_16cfr312.txt"
+      }
+    ]
+  }
+}

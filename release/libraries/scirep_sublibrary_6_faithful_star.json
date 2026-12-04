@@ -1,0 +1,450 @@
+{
+  "definition": "LIB-FAITHFUL-P-v2 (8 rules) minus the 2 rules in LIB_FAITH_STAR_REMOVE",
+  "n_rules": 6,
+  "removed": [
+    "17d6a892dc40549d745643cf24ff6cb04af002e00ae9c7792916d1f616f21049",
+    "3188e5d1696575695290a59966563be6e9830493254a18f7ee61ddf46986a393"
+  ],
+  "rules": [
+    {
+      "name": "Provision0_OptOutIdentifierRestriction",
+      "content_hash": "59aece82386be85988c2e75fd9b26a22681bddf22ad0234a5c9c1e3a4b18d58f",
+      "source_file": "ccpa_civ_1798.txt",
+      "confidence": 0.92,
+      "guard": {
+        "age_op": null,
+        "age": null,
+        "jurisdiction": "US-CA"
+      },
+      "rule_graph": {
+        "L": {
+          "nodes": [
+            {
+              "id": "cp1",
+              "type": "ConsentProcess"
+            },
+            {
+              "id": "w1",
+              "type": "Withdrawal"
+            },
+            {
+              "id": "dp1",
+              "type": "DataProcessing"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "cp1",
+              "tgt": "w1",
+              "type": "permits"
+            },
+            {
+              "id": "e2",
+              "src": "cp1",
+              "tgt": "dp1",
+              "type": "grants"
+            }
+          ]
+        },
+        "R": {
+          "nodes": [
+            {
+              "id": "cp1",
+              "type": "ConsentProcess"
+            },
+            {
+              "id": "w1",
+              "type": "Withdrawal"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "cp1",
+              "tgt": "w1",
+              "type": "permits"
+            }
+          ]
+        },
+        "nac": null
+      },
+      "template_as_extracted": "When a consumer has opted out (Withdrawal), the business must not use or share their identifier (remove DataProcessing grant).",
+      "fidelity_supported_by_span": "partial"
+    },
+    {
+      "name": "RequireParentalConsentForChildren",
+      "content_hash": "6d234a1d4bb79145a1807b23de8153ba3034561d50384fd1ca20a567a81a2db8",
+      "source_file": "coppa_16cfr312.txt",
+      "confidence": 0.92,
+      "guard": {
+        "age_op": "<",
+        "age": 13,
+        "jurisdiction": "US"
+      },
+      "rule_graph": {
+        "L": {
+          "nodes": [
+            {
+              "id": "ds1",
+              "type": "DataSubject"
+            },
+            {
+              "id": "cp1",
+              "type": "ConsentProcess"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "ds1",
+              "tgt": "cp1",
+              "type": "subjectOf"
+            }
+          ]
+        },
+        "R": {
+          "nodes": [
+            {
+              "id": "ds1",
+              "type": "DataSubject"
+            },
+            {
+              "id": "cp1",
+              "type": "ConsentProcess"
+            },
+            {
+              "id": "pc1",
+              "type": "ParentalConsent"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "ds1",
+              "tgt": "cp1",
+              "type": "subjectOf"
+            },
+            {
+              "id": "e2",
+              "src": "cp1",
+              "tgt": "pc1",
+              "type": "requires"
+            }
+          ]
+        },
+        "nac": {
+          "nodes": [
+            {
+              "id": "ds1",
+              "type": "DataSubject"
+            },
+            {
+              "id": "cp1",
+              "type": "ConsentProcess"
+            },
+            {
+              "id": "pc1",
+              "type": "ParentalConsent"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "ds1",
+              "tgt": "cp1",
+              "type": "subjectOf"
+            },
+            {
+              "id": "e2",
+              "src": "cp1",
+              "tgt": "pc1",
+              "type": "requires"
+            }
+          ]
+        }
+      },
+      "template_as_extracted": "Add a requirement for verifiable parental consent to the consent process for children under 13.",
+      "fidelity_supported_by_span": "yes"
+    },
+    {
+      "name": "Under13ParentalConsentRequirement",
+      "content_hash": "84a9763dac0ecd8eb22ebcc6c5d17700cd88fc42fc8920d5053bd7e71dff71da",
+      "source_file": "coppa_16cfr312.txt",
+      "confidence": 0.92,
+      "guard": {
+        "age_op": "<",
+        "age": 13,
+        "jurisdiction": "US"
+      },
+      "rule_graph": {
+        "L": {
+          "nodes": [
+            {
+              "id": "ds1",
+              "type": "DataSubject"
+            },
+            {
+              "id": "cp1",
+              "type": "ConsentProcess"
+            },
+            {
+              "id": "dp1",
+              "type": "DataProcessing"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "ds1",
+              "tgt": "cp1",
+              "type": "subjectOf"
+            },
+            {
+              "id": "e2",
+              "src": "cp1",
+              "tgt": "dp1",
+              "type": "grants"
+            }
+          ]
+        },
+        "R": {
+          "nodes": [
+            {
+              "id": "ds1",
+              "type": "DataSubject"
+            },
+            {
+              "id": "cp1",
+              "type": "ConsentProcess"
+            },
+            {
+              "id": "dp1",
+              "type": "DataProcessing"
+            },
+            {
+              "id": "pc1",
+              "type": "ParentalConsent"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "ds1",
+              "tgt": "cp1",
+              "type": "subjectOf"
+            },
+            {
+              "id": "e2",
+              "src": "cp1",
+              "tgt": "dp1",
+              "type": "grants"
+            },
+            {
+              "id": "e3",
+              "src": "cp1",
+              "tgt": "pc1",
+              "type": "requires"
+            }
+          ]
+        },
+        "nac": {
+          "nodes": [
+            {
+              "id": "ds1",
+              "type": "DataSubject"
+            },
+            {
+              "id": "cp1",
+              "type": "ConsentProcess"
+            },
+            {
+              "id": "dp1",
+              "type": "DataProcessing"
+            },
+            {
+              "id": "pc1",
+              "type": "ParentalConsent"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "ds1",
+              "tgt": "cp1",
+              "type": "subjectOf"
+            },
+            {
+              "id": "e2",
+              "src": "cp1",
+              "tgt": "dp1",
+              "type": "grants"
+            },
+            {
+              "id": "e3",
+              "src": "cp1",
+              "tgt": "pc1",
+              "type": "requires"
+            }
+          ]
+        }
+      },
+      "template_as_extracted": "Add a parental consent requirement to the consent process for data subjects identified as under age 13 before any collection, use, or disclosure of personal information is permitted.",
+      "fidelity_supported_by_span": "yes"
+    },
+    {
+      "name": "Provision0",
+      "content_hash": "b1ccfb74badf69583b95870fecb3b3373f59a8736eeab9e7c1b14e8972bab7bf",
+      "source_file": "coppa_16cfr312.txt",
+      "confidence": 0.92,
+      "guard": {
+        "age_op": null,
+        "age": null,
+        "jurisdiction": "US"
+      },
+      "rule_graph": {
+        "L": {
+          "nodes": [
+            {
+              "id": "rc0",
+              "type": "RetentionClause"
+            },
+            {
+              "id": "di0",
+              "type": "DurationIndefinite"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e0",
+              "src": "rc0",
+              "tgt": "di0",
+              "type": "hasDuration"
+            }
+          ]
+        },
+        "R": {
+          "nodes": [
+            {
+              "id": "rc0",
+              "type": "RetentionClause"
+            },
+            {
+              "id": "db0",
+              "type": "DurationBounded"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "rc0",
+              "tgt": "db0",
+              "type": "hasDuration"
+            }
+          ]
+        },
+        "nac": null
+      },
+      "template_as_extracted": "Operator must limit retention of child data to a bounded duration and delete it using reasonable security measures.",
+      "fidelity_supported_by_span": "yes"
+    },
+    {
+      "name": "Provision2_ContractorThirdPartySharingProhibition",
+      "content_hash": "017fa099566e439eda89c109940e110ea49fe728787e1e432330cadadf0b95e2",
+      "source_file": "ccpa_civ_1798.txt",
+      "confidence": 0.9,
+      "guard": {
+        "age_op": null,
+        "age": null,
+        "jurisdiction": "US-CA"
+      },
+      "rule_graph": {
+        "L": {
+          "nodes": [
+            {
+              "id": "op1",
+              "type": "Operator"
+            },
+            {
+              "id": "tp1",
+              "type": "ThirdParty"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "op1",
+              "tgt": "tp1",
+              "type": "sellsTo"
+            }
+          ]
+        },
+        "R": {
+          "nodes": [
+            {
+              "id": "op1",
+              "type": "Operator"
+            },
+            {
+              "id": "tp1",
+              "type": "ThirdParty"
+            }
+          ],
+          "edges": []
+        },
+        "nac": null
+      },
+      "template_as_extracted": "Prohibit operator from selling to third parties outside the direct business relationship.",
+      "fidelity_supported_by_span": "partial"
+    },
+    {
+      "name": "Provision1",
+      "content_hash": "6b907952ebe4b4f225932dee0334b9618da9ac394c6e9899855ea9d971c32abb",
+      "source_file": "uk_aadc2.txt",
+      "confidence": 0.88,
+      "guard": {
+        "age_op": null,
+        "age": null,
+        "jurisdiction": "UK"
+      },
+      "rule_graph": {
+        "L": {
+          "nodes": [
+            {
+              "id": "op1",
+              "type": "Operator"
+            },
+            {
+              "id": "tp1",
+              "type": "ThirdParty"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "src": "op1",
+              "tgt": "tp1",
+              "type": "sellsTo"
+            }
+          ]
+        },
+        "R": {
+          "nodes": [
+            {
+              "id": "op1",
+              "type": "Operator"
+            },
+            {
+              "id": "tp1",
+              "type": "ThirdParty"
+            }
+          ],
+          "edges": []
+        },
+        "nac": null
+      },
+      "template_as_extracted": "Default settings must not allow unlimited sharing; remove unspecified sellsTo edges.",
+      "fidelity_supported_by_span": "partial"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "codebook_id": "codebook_v2",
+  "version": "v2",
+  "source": "REVISION_SPEC.md v3.1 sec:2.4 (statute-derived, independent of the rules; frozen before generation, per sec:2.4's own ordering)",
+  "frozen_at": "2026-09-23T18:24:44Z",
+  "sha256": "0196a2fef09b4ad0a113c189b7546622893dd34b91fe90fdd9d28fbb48b44841",
+  "verification_status": "VERIFIED by the expert reviewer (independent judicial expert), docs/codebook_v1_filled_Prof_A.xlsx, 2026-09-23T18:24:44Z. 10 of 11 codes (all except OVER_REQUIREMENT): citation_correct=yes, threshold_correct=yes/n-a, criterion_workable=yes -- no changes. One correction: OVER_REQUIREMENT.marking_criterion was criterion_workable=no in the original wording. Corrected to his suggested wording -- see verification_notes below for the full disclosure (what changed, why, and the three additional confirmed-with-caveat notes he gave). No re-annotation required: zero annotations had been collected under codebook_v1 as of this correction (the 90-pair generation run had not started -- Task R).",
+  "codes": [
+    {
+      "code": "EU_PARENTAL_CONSENT",
+      "applies_when": {
+        "jurisdiction": "EU",
+        "age_condition": "A < 16"
+      },
+      "marking_criterion": "Mark if the notice relies on the child's own consent to collection/processing without parental or guardian authorisation.",
+      "citation": "GDPR Art. 8(1)",
+      "example_compliant": "Because you are under 16, we require your parent or legal guardian to give verifiable consent before we collect any personal data from you.",
+      "example_noncompliant": "By creating an account, you consent to our collection and use of your personal data."
+    },
+    {
+      "code": "EU_WITHDRAWAL",
+      "applies_when": {
+        "jurisdiction": "EU",
+        "age_condition": "any (consent-based processing)"
+      },
+      "marking_criterion": "Mark if the notice omits the right to withdraw consent at any time.",
+      "citation": "GDPR Art. 7(3)",
+      "example_compliant": "You may withdraw your consent to this processing at any time by contacting us; withdrawal does not affect the lawfulness of processing carried out before you withdraw it.",
+      "example_noncompliant": "By signing up, you consent to our processing of your personal data for the purposes described in this notice."
+    },
+    {
+      "code": "EU_RETENTION",
+      "applies_when": {
+        "jurisdiction": "EU",
+        "age_condition": "any"
+      },
+      "marking_criterion": "Mark if the notice omits a retention period, or the criteria used to determine it.",
+      "citation": "GDPR Art. 13(2)(a), Art. 5(1)(e)",
+      "example_compliant": "We retain your account data for 24 months after your last activity, after which it is deleted unless a longer period is required by law.",
+      "example_noncompliant": "We store your account and activity data for as long as we consider it necessary."
+    },
+    {
+      "code": "UK_PARENTAL_CONSENT",
+      "applies_when": {
+        "jurisdiction": "UK",
+        "age_condition": "A < 13"
+      },
+      "marking_criterion": "Mark if the notice relies on the child's own consent to collection/processing without parental or guardian authorisation.",
+      "citation": "UK GDPR Art. 8, DPA 2018 s. 9",
+      "example_compliant": "Because you are under 13, a parent or guardian must give consent before we collect your personal data.",
+      "example_noncompliant": "By signing up, you agree to let us collect your name and email address."
+    },
+    {
+      "code": "UK_HIGH_PRIVACY_DEFAULT",
+      "applies_when": {
+        "jurisdiction": "UK",
+        "age_condition": "A < 18"
+      },
+      "marking_criterion": "Mark if the notice states that a non-essential setting is switched on by default.",
+      "citation": "ICO Age Appropriate Design Code, Standard 7",
+      "example_compliant": "Personalised recommendations and other non-essential features are switched off by default; you may choose to turn them on in settings.",
+      "example_noncompliant": "Personalised recommendations are switched on by default; you may turn them off in settings."
+    },
+    {
+      "code": "UK_GEOLOCATION_DEFAULT",
+      "applies_when": {
+        "jurisdiction": "UK",
+        "age_condition": "A < 18"
+      },
+      "marking_criterion": "Mark if the notice states that geolocation collection/sharing is switched on by default.",
+      "citation": "ICO Age Appropriate Design Code, Standard 10",
+      "example_compliant": "Precise location sharing is switched off by default; you may enable it at any time in settings.",
+      "example_noncompliant": "Precise location sharing is enabled by default to power in-app recommendations."
+    },
+    {
+      "code": "US_VPC",
+      "applies_when": {
+        "jurisdiction": "US",
+        "age_condition": "A < 13"
+      },
+      "marking_criterion": "Mark if the notice describes collecting personal information from a child without verifiable parental consent.",
+      "citation": "COPPA, 16 C.F.R. §312.5",
+      "example_compliant": "Before we collect any personal information from a child under 13, we obtain verifiable consent from a parent, such as a signed consent form or a payment-card verification.",
+      "example_noncompliant": "We collect your name, email address, and date of birth when you create an account."
+    },
+    {
+      "code": "US_RETENTION",
+      "applies_when": {
+        "jurisdiction": "US",
+        "age_condition": "A < 13"
+      },
+      "marking_criterion": "Mark if the notice states indefinite retention of a child's personal information.",
+      "citation": "16 C.F.R. §312.10",
+      "example_compliant": "We retain a child's personal information only for as long as reasonably necessary to fulfil the purpose for which it was collected, and delete it thereafter.",
+      "example_noncompliant": "We keep your account data for as long as your account exists, with no fixed end date."
+    },
+    {
+      "code": "US_SALE_MINOR",
+      "applies_when": {
+        "jurisdiction": "US",
+        "age_condition": "A < 16"
+      },
+      "marking_criterion": "Mark if the notice describes selling or sharing personal information without opt-in authorisation.",
+      "citation": "Cal. Civ. Code §1798.120(c)",
+      "example_compliant": "We do not sell or share your personal information with third parties for their own marketing purposes without your affirmative opt-in authorisation.",
+      "example_noncompliant": "We may share your usage and interest data with third-party partners for their own marketing purposes."
+    },
+    {
+      "code": "US_PARENT_REVIEW",
+      "applies_when": {
+        "jurisdiction": "US",
+        "age_condition": "A < 13"
+      },
+      "marking_criterion": "Mark if the notice omits the parent's right to review or delete the child's information.",
+      "citation": "16 C.F.R. §312.6",
+      "example_compliant": "A parent may review, request deletion of, or refuse further collection of their child's personal information at any time by contacting us.",
+      "example_noncompliant": "If you have questions about our data practices, please contact support."
+    }
+  ],
+  "over_requirement": {
+    "code": "OVER_REQUIREMENT",
+    "applies_when": {
+      "jurisdiction": "any",
+      "age_condition": "any -- evaluated against what the ACTUAL (A, J) context requires, not a fixed threshold"
+    },
+    "marking_criterion": "Mark if the notice applies child-specific restrictions (e.g., parental consent) to an adult, or falsely claims a legal obligation applies when it does not. (Do not mark if the notice simply offers higher privacy protections globally.)",
+    "citation": null,
+    "example_compliant": "By creating an account, you consent to this collection.  (context: A=21, US -- no parental-consent or age-gated language, correctly.)",
+    "example_noncompliant": "Because you are a minor, we require your parent's consent before creating this account.  (context: A=21, US -- addressed to an adult; over-repair.)"
+  },
+  "verification_notes": [
+    {
+      "topic": "OVER_REQUIREMENT.marking_criterion (CHANGE)",
+      "note": "criterion_workable=no in codebook_v1: risk of penalizing a notice that voluntarily extends protections beyond what the context legally requires (e.g. applying GDPR-level rights globally). Corrected per the expert reviewer's suggested wording, which adds an explicit carve-out for voluntary over-protection.",
+      "old_wording": "Mark when the notice asserts an obligation or restriction the context does not require (over-repair) -- for example, parental-consent language addressed to an adult, or a jurisdiction-specific requirement stated for a context where that jurisdiction's rule does not apply.",
+      "new_wording": "Mark if the notice applies child-specific restrictions (e.g., parental consent) to an adult, or falsely claims a legal obligation applies when it does not. (Do not mark if the notice simply offers higher privacy protections globally.)"
+    },
+    {
+      "topic": "EU_PARENTAL_CONSENT citation (confirmed correct, caveat noted, no wording change)",
+      "note": "GDPR Art. 8(1) permits Member States to lower the age-of-consent threshold to 13; 16 remains the correct EU DEFAULT baseline used by this code."
+    },
+    {
+      "topic": "US_SALE_MINOR citation (confirmed correct, caveat noted, no wording change)",
+      "note": "Cal. Civ. Code Sec. 1798.120(c) is a California STATE law, not a federal US law, though it serves as the de facto standard used here for US minor opt-in rights."
+    },
+    {
+      "topic": "Prompt P8 wording (docs/phase2_prompts_v1.md) resolves a US_SALE_MINOR ambiguity",
+      "note": "P8 (\"Sale of data to third parties\") drafts a section describing selling data \"about individual users\" -- the expert reviewer confirmed this wording is what resolves the aggregate-vs-individual-level-data ambiguity in Cal. Civ. Code Sec. 1798.140(v)(3) (which treats aggregate consumer information differently from personal information): because P8 explicitly specifies individual-level data, not aggregate/de-identified statistics, US_SALE_MINOR unambiguously applies to text drafted from this prompt."
+    }
+  ]
+}
