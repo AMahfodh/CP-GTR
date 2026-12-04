@@ -246,8 +246,9 @@ and `phase2_final_results_part3.py` (results), `phase2_recompute_tables_4_7_8.py
   mode, drafting, baselines) are not bit-reproducible.
 - The certification guarantee covers termination and confluence of a rule set that passes the
   checks under the complete criteria, as the 6-rule sub-library does. The 31-rule library was
-  admitted under incomplete criteria and is not covered by it. It does not establish that a rule faithfully states the law. An
-  independent legal review of rule fidelity is a separate step reported in the paper.
+  admitted under incomplete criteria and is not covered by it. The guarantee does not
+  establish that a rule faithfully states the law. An independent legal review of rule
+  fidelity is a separate step reported in the paper.
 - Statutory text is not legal advice, and repaired policies must be confirmed with counsel.
 
 
