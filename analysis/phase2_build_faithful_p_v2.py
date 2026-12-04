@@ -21,8 +21,8 @@ workbook; before phase2_generation_run.py, which asserts the resulting hash.
 Same family as phase2_build_faithful_v2.py (strict variant) and
 phase2_build_lib_full_v2.py.
 
-Inputs : docs/fidelity_recheck_filled__Prof_Ali.xlsx and
-         docs/fidelity_audit_Ali_filled2.csv (both human annotation data, not
+Inputs : docs/fidelity_recheck_filled.xlsx and
+         docs/fidelity_audit_filled.csv (both human annotation data, not
          part of the public release), analysis/phase2_library.json.
 Outputs: analysis/phase2_library.json (adds the LIB-FAITHFUL-P-v2 entry).
 """
@@ -37,7 +37,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from analysis.phase2_harness import _rows_sha256, PHASE2_LIBRARY_PATH
 
-FILLED_XLSX = REPO_ROOT / "docs" / "fidelity_recheck_filled__Prof_Ali.xlsx"
+FILLED_XLSX = REPO_ROOT / "docs" / "fidelity_recheck_filled.xlsx"
 
 wb = openpyxl.load_workbook(FILLED_XLSX)
 ws = wb["Fidelity Recheck"]
@@ -87,7 +87,7 @@ for row in old_rules:
         # verdict_still_holds == "yes" means the original supported_by_span
         # classification (yes or partial) still applies; it does not mean the
         # value is literally the string "yes".
-        with open(REPO_ROOT / "docs" / "fidelity_audit_Ali_filled2.csv", encoding="utf-8-sig") as f:
+        with open(REPO_ROOT / "docs" / "fidelity_audit_filled.csv", encoding="utf-8-sig") as f:
             import csv
             orig = {r["rule_id"]: r["supported_by_span"] for r in csv.DictReader(f)}
         fresh = orig[ch]
@@ -107,15 +107,15 @@ new_entry = {
     "library_id": "LIB-FAITHFUL-P-v2",
     "sha256": new_sha256,
     "n_rules": len(kept),
-    "membership_source": "EXTERNAL EXPERT AUDIT (Prof. Ali, independent judicial expert), "
+    "membership_source": "EXTERNAL EXPERT AUDIT (the expert reviewer, independent judicial expert), "
                           "RE-VERIFIED AGAINST TASK I'S REWRITTEN TEMPLATES -- "
-                          "docs/fidelity_recheck_filled__Prof_Ali.xlsx (analysis/fidelity_recheck.csv, "
+                          "docs/fidelity_recheck_filled.xlsx (analysis/fidelity_recheck.csv, "
                           "seed=7). Supersedes LIB-FAITHFUL-P (13 rules) for any use where the "
                           "REWRITTEN (notice-sentence) templates are what gets deployed -- the "
                           "original LIB-FAITHFUL-P audit verified the OLD drafter-instruction "
                           "template strings, which are no longer what CP-GTR emits.",
     "definition": "Same rule as LIB-FAITHFUL-P: supported_by_span in (yes, partial) AND "
-                  "guard_correct != no -- applied to Prof. Ali's FRESH verdicts (6 of 13 rules "
+                  "guard_correct != no -- applied to the expert reviewer's FRESH verdicts (6 of 13 rules "
                   "re-judged; 5 dropped to 'no' support for the new template's claim, 1 to "
                   "'partial'). guard_correct is 'n-a' for all 13 rules, so it never gates here.",
     "superseded": "LIB-FAITHFUL-P",

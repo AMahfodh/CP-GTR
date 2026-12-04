@@ -1,11 +1,11 @@
 """Task 2 of the 2026-09-25(e) follow-up (session_report_2026-09-25f.md):
 guard-derivation verification workbook for the 13 unconditional LIB-FULL
-rules, for Prof. Ali.
+rules, for the expert reviewer.
 
 CRITICAL FINDING, surfaced here rather than acted on silently: the task's own
 premise ("their defect is the missing guard, not the repair") does not hold
-under evidence that already exists in this repo. docs/fidelity_audit_Ali_
-filled2.csv -- Prof. Ali's own prior fidelity review of all 31 LIB-FULL rules
+under evidence that already exists in this repo. docs/fidelity_audit_A_
+filled2.csv -- the expert reviewer's own prior fidelity review of all 31 LIB-FULL rules
 -- already covers exactly these 13 rules (matched by content_hash, all marked
 phi_gated=no, confirming they are the unconditional set) and his verdict on
 EVERY one of them is guard_correct=no, with a notes field stating the CITED
@@ -25,7 +25,7 @@ the rule's subject in the first place. Result: 0 of 13 derivable, 13 of 13
 underivable, each for its own specific, evidenced reason (not a blanket
 default).
 
-This does not mean the workbook is pointless: Prof. Ali's fidelity review
+This does not mean the workbook is pointless: the expert reviewer's fidelity review
 answered "is this a faithful extraction" (no, for all 13); it did not answer
 "given that, what should happen to these rules" (drop from the library
 entirely vs. some other disposition) -- a DIFFERENT, still-open question this
@@ -45,7 +45,7 @@ from openpyxl.worksheet.protection import SheetProtection
 from openpyxl.utils import get_column_letter
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-FIDELITY_PATH = REPO_ROOT / "docs" / "fidelity_audit_Ali_filled2.csv"
+FIDELITY_PATH = REPO_ROOT / "docs" / "fidelity_audit_filled.csv"
 OUT_PATH = REPO_ROOT / "annotation" / "guard_verification_workbook.xlsx"
 
 NAVY, ORANGE, WHITE = "1F4E78", "E36C09", "FFFFFF"
@@ -87,7 +87,7 @@ COLUMNS = [
     ("template", "obligation_template", 55, True, True, "ref"),
     ("source_file", "source_file", 16, False, True, "ref"),
     ("source_provision_text", "source_provision_text", 75, True, True, "ref"),
-    ("prof_ali_prior_fidelity_note", "notes", 75, True, True, "ref"),
+    ("prof_A_prior_fidelity_note", "notes", 75, True, True, "ref"),
     ("proposed_guard", "proposed_guard", 40, True, True, "ref"),
     ("guard_derivation_status", "derivation_status", 22, False, True, "ref"),
     ("guard_correct", None, 16, False, False, "reviewer"),
@@ -197,7 +197,7 @@ about_rows = [
                 "LIB-FULL -- Stage 2c of the 2026-09-25(e) instruction."),
     ("Headline finding", "0 of 13 rules have a derivable guard. This is NOT because a threshold was hard "
                           "to pick -- it's because each rule's own cited source provision (verified against "
-                          "docs/fidelity_audit_Ali_filled2.csv, Prof. Ali's own prior fidelity review of all "
+                          "docs/fidelity_audit_filled.csv, the expert reviewer's own prior fidelity review of all "
                           "31 LIB-FULL rules, matched here by content_hash) has NOTHING TO DO with the rule's "
                           "claimed data-privacy subject at all -- e.g. a 'data retention' rule sourced from UN "
                           "CRC text about military recruitment age, a 'prohibit selling data' rule sourced "
@@ -207,7 +207,7 @@ about_rows = [
                           "inventing a justification, which this task's own instruction rules out."),
     ("What this means for the task's premise", "The instruction that prompted this workbook states 'their "
                           "defect is the missing guard, not the repair.' That premise does not hold for any "
-                          "of these 13 under Prof. Ali's own already-collected evidence -- the defect is a "
+                          "of these 13 under the expert reviewer's own already-collected evidence -- the defect is a "
                           "prior, more fundamental fidelity problem. Flagged here rather than silently "
                           "proceeding as if the premise held."),
     ("Why CP-GTR-Ungated still 'clears' some codes", "The fact that these rules' output text happens to "
@@ -217,7 +217,7 @@ about_rows = [
                           "template like 'a parent or guardian must give consent' can coincidentally satisfy "
                           "a gold check for 'does the notice mention parental consent' without being a "
                           "faithful transcription of any real legal requirement its own citation claims."),
-    ("Source of prof_ali_prior_fidelity_note column", "docs/fidelity_audit_Ali_filled2.csv, SHA-256 " + fidelity_sha256 +
+    ("Source of prof_A_prior_fidelity_note column", "docs/fidelity_audit_filled.csv, SHA-256 " + fidelity_sha256 +
                           " -- his guard_correct/notes columns, already on record, reused here rather than "
                           "asking him to re-answer a question he already answered."),
     ("What this workbook actually asks", "Not 'is this rule's source faithful' (already answered, no, for "
@@ -229,7 +229,7 @@ about_rows = [
     ("Rows", "13 -- exactly the unconditional (Phi always-True across cpgtr.admit.CONTEXTS's 9-cell grid) "
              "rules in LIB-FULL, verified by direct phi() evaluation, not inferred from source filename."),
     ("Not yet applied", "No guard has been applied to any rule. This workbook is sent for review only; "
-                          "nothing in LIB-FULL or codebook_v3 changes until Prof. Ali's verdict returns."),
+                          "nothing in LIB-FULL or codebook_v3 changes until the expert reviewer's verdict returns."),
 ]
 for i, (label, value) in enumerate(about_rows, start=1):
     a, b = about[f"A{i}"], about[f"B{i}"]
@@ -244,4 +244,4 @@ print(f"Written: {OUT_PATH}")
 print(f"Rows: {len(rows_out)} (all 13 unconditional rules)")
 print(f"Derivable guards: 0 / 13")
 print(f"Underivable: 13 / 13 (each with its own source-mismatch reason)")
-print(f"fidelity_audit_Ali_filled2.csv SHA-256: {fidelity_sha256}")
+print(f"fidelity_audit_filled.csv SHA-256: {fidelity_sha256}")

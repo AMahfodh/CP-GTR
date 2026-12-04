@@ -1,5 +1,5 @@
 """Task S: recompute LIB-FAITHFUL (strict, supported_by_span == yes AND
-guard_correct != no) against Prof. Ali's fresh fidelity-recheck verdicts.
+guard_correct != no) against the expert reviewer's fresh fidelity-recheck verdicts.
 Mirrors analysis/phase2_build_faithful_p_v2.py's logic exactly (same fresh
 classification map, same source data) but with the strict yes-only filter
 instead of LIB-FAITHFUL-P's lenient yes-or-partial one.
@@ -25,11 +25,11 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from analysis.phase2_harness import _rows_sha256, PHASE2_LIBRARY_PATH
 
-FILLED_XLSX = REPO_ROOT / "docs" / "fidelity_recheck_filled__Prof_Ali.xlsx"
-AUDIT_CSV = REPO_ROOT / "docs" / "fidelity_audit_Ali_filled2.csv"
+FILLED_XLSX = REPO_ROOT / "docs" / "fidelity_recheck_filled.xlsx"
+AUDIT_CSV = REPO_ROOT / "docs" / "fidelity_audit_filled.csv"
 
 # Same fresh classifications as phase2_build_faithful_p_v2.py, read from
-# Prof. Ali's notes text (the xlsx dropdown only records "changed", not a
+# the expert reviewer's notes text (the xlsx dropdown only records "changed", not a
 # fresh yes/no/partial value itself).
 FRESH_CLASSIFICATION = {
     "3e62a311cc627fa1a3ed097e14fffdef25bd758e6d2b70645b524f4949122af6": "no",
@@ -81,8 +81,8 @@ new_entry = {
     "library_id": "LIB-FAITHFUL-v2",
     "sha256": new_sha256,
     "n_rules": len(kept),
-    "membership_source": "EXTERNAL EXPERT AUDIT (Prof. Ali), RE-VERIFIED AGAINST TASK I'S REWRITTEN "
-                          "TEMPLATES -- docs/fidelity_recheck_filled__Prof_Ali.xlsx. Supersedes "
+    "membership_source": "EXTERNAL EXPERT AUDIT (the expert reviewer), RE-VERIFIED AGAINST TASK I'S REWRITTEN "
+                          "TEMPLATES -- docs/fidelity_recheck_filled.xlsx. Supersedes "
                           "LIB-FAITHFUL (6 rules) for any use where the rewritten templates are what "
                           "gets deployed.",
     "definition": "Same rule as LIB-FAITHFUL: supported_by_span == yes AND guard_correct != no -- "

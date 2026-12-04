@@ -20,7 +20,7 @@ workbook) and phase2_build_faithful_p_v2.py.
 
 Inputs : analysis/phase2_library.json, cache/canonical_extraction_cache.jsonl,
          analysis/realization_templates_corrections.json (rule templates),
-         docs/fidelity_audit_Ali_filled2.csv (human annotation data: the first
+         docs/fidelity_audit_filled.csv (human annotation data: the first
          fidelity review; not part of the public release).
 Outputs: analysis/fidelity_recheck.csv.
 """
@@ -44,14 +44,14 @@ assert len(faithful_p_ids) == 13
 corrections = json.loads(
     (REPO_ROOT / "analysis" / "realization_templates_corrections.json").read_text(encoding="utf-8"))
 
-with open(REPO_ROOT / "docs" / "fidelity_audit_Ali_filled2.csv", encoding="utf-8-sig") as f:
+with open(REPO_ROOT / "docs" / "fidelity_audit_filled.csv", encoding="utf-8-sig") as f:
     audit_rows = {row["rule_id"]: row for row in csv.DictReader(f)}
 
 rows = []
 for rh in faithful_p_ids:
     audit = audit_rows.get(rh)
     if audit is None:
-        raise KeyError(f"LIB-FAITHFUL-P rule {rh} not found in fidelity_audit_Ali_filled2.csv")
+        raise KeyError(f"LIB-FAITHFUL-P rule {rh} not found in fidelity_audit_filled.csv")
     rows.append({
         "rule_id": rh,
         "source_file": audit["source_file"],

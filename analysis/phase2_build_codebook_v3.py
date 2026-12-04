@@ -61,8 +61,8 @@ v3["version"] = "v3"
 v3["frozen_at"] = "2026-09-25T00:00:00Z"
 v3["source"] = v2["source"]
 v3["verification_status"] = (
-    "Self-conducted criteria audit (2026-09-25), NOT independently reviewed by Prof. Ali for "
-    "wording quality before use (unlike codebook_v1 -> codebook_v2, which Prof. Ali reviewed "
+    "Self-conducted criteria audit (2026-09-25), NOT independently reviewed by the expert reviewer for "
+    "wording quality before use (unlike codebook_v1 -> codebook_v2, which the expert reviewer reviewed "
     "directly) -- his re-annotation of the changed code IS the practical check this round, per "
     "explicit instruction (session_report_2026-09-25c.md, Decision 2). Exactly one code changed: "
     "US_RETENTION. Evidence and audit method in this file's own docstring "
@@ -83,11 +83,11 @@ v3["verification_notes"] = list(v2["verification_notes"]) + [
         "note": "v2 wording caught only an AFFIRMATIVE claim of indefinite retention, not a "
                 "document that omits any stated retention period -- a real, dual-evidenced gap "
                 "(session_report_2026-09-24c.md Task 2: 9/50 (18%) of applicable documents mention "
-                "retention/deletion but state no period; Prof. Eid's U021 note, session_report_2026-"
+                "retention/deletion but state no period; the overlap annotator's U021 note, session_report_2026-"
                 "09-25b.md, independently raised the identical point re: 16 C.F.R. Sec.312.10). "
-                "Re-annotation of this one code, for Prof. Ali only, covers all 50 US_RETENTION-"
+                "Re-annotation of this one code, for the expert reviewer only, covers all 50 US_RETENTION-"
                 "applicable units in the 353 (annotation/annotator_primary_v3_us_retention.xlsx). "
-                "Prof. Ahmed and Prof. Eid are NOT re-asked -- their US_RETENTION judgements remain "
+                "the overlap annotator and the overlap annotator are NOT re-asked -- their US_RETENTION judgements remain "
                 "on record under v2 wording, disclosed as such; all three marked 0/15 on the 82-unit "
                 "overlap's US_RETENTION column, so pre-adjudication agreement on this code was "
                 "degenerate (zero variance) regardless of which wording was used.",
@@ -96,7 +96,7 @@ v3["verification_notes"] = list(v2["verification_notes"]) + [
     },
     {
         "topic": "EU_RETENTION -- considered, NOT changed (open question for the user)",
-        "note": "Prof. Eid's U308 note (session_report_2026-09-25b.md) flags a real ambiguity: a "
+        "note": "the overlap annotator's U308 note (session_report_2026-09-25b.md) flags a real ambiguity: a "
                 "document stating a retention period only for a post-withdrawal/deletion-trigger "
                 "event (not for the period while consent/active processing stands) was marked 'no' "
                 "under v2's 'omits a retention period' wording, since SOME period is technically "

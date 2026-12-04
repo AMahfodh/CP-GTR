@@ -3,7 +3,7 @@ instruction, session_report_2026-09-26b.md). NOT a new arm, NOT new generation,
 NOT new annotation -- CP-GTR-Guarded remains withdrawn (docs/REVISION_SPEC.md
 sec:2.8) and no result is claimed for it. This is strictly: for each of the 90
 already-generated CP-GTR-Ungated documents, would LIB-FULL-v2 (LIB-FULL minus
-the 13 rules Prof. Ali recommended removing) have changed the output at all --
+the 13 rules the expert reviewer recommended removing) have changed the output at all --
 and where the answer is provably "no, it would have left the draft untouched,"
 inherit that unit's ALREADY-EXISTING label via the exact sec:2.6 mechanism
 (same text hash -> same annotation unit -> same label), not a fresh judgement.

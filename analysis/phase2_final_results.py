@@ -60,10 +60,10 @@ CSV_PATH = REPO_ROOT / "analysis" / "phase2_blind_annotation_sheet.csv"
 PAIRS_PATH = REPO_ROOT / "analysis" / "phase2_generation_pairs.json"
 OVERLAP_SAMPLE_PATH = REPO_ROOT / "annotation" / "overlap_sample.json"
 
-ALI_PRIMARY_PATH = REPO_ROOT / "annotation" / "annotator_primary_filled_by_prof_Ali.xlsx"
-AHMED_OVERLAP_PATH = REPO_ROOT / "annotation" / "annotator_overlap_filled_by_colleague_Ahmed.xlsx"
-EID_OVERLAP_PATH = REPO_ROOT / "annotation" / "annotator_overlap_filled_by_colleague_Eid.xlsx"
-ALI_V3_PATH = REPO_ROOT / "annotation" / "annotator_primary_v3_us_retention_filled_by_ProfAli.xlsx"
+A_PRIMARY_PATH = REPO_ROOT / "annotation" / "annotator_primary_filled.xlsx"
+B_OVERLAP_PATH = REPO_ROOT / "annotation" / "annotator_overlap_filled_B.xlsx"
+C_OVERLAP_PATH = REPO_ROOT / "annotation" / "annotator_overlap_filled_C.xlsx"
+A_V3_PATH = REPO_ROOT / "annotation" / "annotator_primary_v3_us_retention_filled.xlsx"
 
 codebook = json.loads(CODEBOOK_V2_PATH.read_text(encoding="utf-8"))
 CODES = codebook["codes"] + [codebook["over_requirement"]]
@@ -98,23 +98,23 @@ def read_annotation_sheet(path, n_code_cols=11):
 
 # v2 wording throughout: 353 units from the primary annotator, 82 from each
 # overlap annotator, all 11 codes.
-ali_v2 = read_annotation_sheet(ALI_PRIMARY_PATH)
-ahmed_v2 = read_annotation_sheet(AHMED_OVERLAP_PATH)
-eid_v2 = read_annotation_sheet(EID_OVERLAP_PATH)
-assert len(ali_v2) == 353, len(ali_v2)
-assert set(ahmed_v2) == OVERLAP_UNIT_IDS == set(eid_v2)
+A_v2 = read_annotation_sheet(A_PRIMARY_PATH)
+B_v2 = read_annotation_sheet(B_OVERLAP_PATH)
+C_v2 = read_annotation_sheet(C_OVERLAP_PATH)
+assert len(A_v2) == 353, len(A_v2)
+assert set(B_v2) == OVERLAP_UNIT_IDS == set(C_v2)
 
 # US_RETENTION-only v3 re-annotation (50 units, primary annotator only).
-ali_v3_wb = openpyxl.load_workbook(ALI_V3_PATH, data_only=True)
-ali_v3_ws = ali_v3_wb["Annotation"]
-ali_v3_us_retention = {}
-for r in range(2, ali_v3_ws.max_row + 1):
-    unit_id = ali_v3_ws.cell(row=r, column=1).value
-    val = ali_v3_ws.cell(row=r, column=5).value
-    ali_v3_us_retention[unit_id] = val
-assert len(ali_v3_us_retention) == 50
+A_v3_wb = openpyxl.load_workbook(A_V3_PATH, data_only=True)
+A_v3_ws = A_v3_wb["Annotation"]
+A_v3_us_retention = {}
+for r in range(2, A_v3_ws.max_row + 1):
+    unit_id = A_v3_ws.cell(row=r, column=1).value
+    val = A_v3_ws.cell(row=r, column=5).value
+    A_v3_us_retention[unit_id] = val
+assert len(A_v3_us_retention) == 50
 
-print(f"Loaded: Ali v2 (353 units), Ahmed v2 (82), Eid v2 (82), Ali v3 US_RETENTION (50).")
+print(f"Loaded: A v2 (353 units), B v2 (82), C v2 (82), A v3 US_RETENTION (50).")
 
 # =========================================================================== #
 # (a) Pairwise Cohen's kappa and Fleiss' kappa on the 82 overlap units, before
@@ -179,7 +179,7 @@ def code_applies(code_entry, A, J):
 
 
 per_code_results = {}
-pooled_pairs = {"ali_ahmed": [], "ali_eid": [], "ahmed_eid": []}
+pooled_pairs = {"A_B": [], "A_C": [], "B_C": []}
 pooled_fleiss_rows = []
 
 for code_entry in CODES:
@@ -187,10 +187,10 @@ for code_entry in CODES:
     pairs_aa, pairs_ae, pairs_he = [], [], []
     fleiss_rows = []
     for uid in sorted(OVERLAP_UNIT_IDS, key=lambda x: int(x[1:])):
-        A, J = ali_v2[uid]["A"], ali_v2[uid]["J"]
+        A, J = A_v2[uid]["A"], A_v2[uid]["J"]
         if not code_applies(code_entry, A, J):
             continue
-        a_val, h_val, e_val = ali_v2[uid][code], ahmed_v2[uid][code], eid_v2[uid][code]
+        a_val, h_val, e_val = A_v2[uid][code], B_v2[uid][code], C_v2[uid][code]
         assert a_val in ("yes", "no") and h_val in ("yes", "no") and e_val in ("yes", "no"), \
             (uid, code, a_val, h_val, e_val)
         pairs_aa.append((a_val, h_val))
@@ -198,15 +198,15 @@ for code_entry in CODES:
         pairs_he.append((h_val, e_val))
         fleiss_rows.append({"yes": [a_val, h_val, e_val].count("yes"),
                              "no": [a_val, h_val, e_val].count("no")})
-        pooled_pairs["ali_ahmed"].append((a_val, h_val))
-        pooled_pairs["ali_eid"].append((a_val, e_val))
-        pooled_pairs["ahmed_eid"].append((h_val, e_val))
+        pooled_pairs["A_B"].append((a_val, h_val))
+        pooled_pairs["A_C"].append((a_val, e_val))
+        pooled_pairs["B_C"].append((h_val, e_val))
         pooled_fleiss_rows.append({"yes": [a_val, h_val, e_val].count("yes"),
                                     "no": [a_val, h_val, e_val].count("no")})
 
     n = len(pairs_aa)
     res = {"n_applicable": n}
-    for label, pairs in (("Ali_vs_Ahmed", pairs_aa), ("Ali_vs_Eid", pairs_ae), ("Ahmed_vs_Eid", pairs_he)):
+    for label, pairs in (("A_vs_B", pairs_aa), ("A_vs_C", pairs_ae), ("B_vs_C", pairs_he)):
         Po, kappa, pabak = cohens_kappa(pairs)
         res[label] = {"Po": Po, "kappa": kappa, "free_marginal_kappa": pabak,
                       "degenerate": (kappa is None and n > 0)}
@@ -216,7 +216,7 @@ for code_entry in CODES:
     per_code_results[code] = res
 
 # Pooled (all codes combined)
-POOLED_LABELS = {"ali_ahmed": "Ali_vs_Ahmed", "ali_eid": "Ali_vs_Eid", "ahmed_eid": "Ahmed_vs_Eid"}
+POOLED_LABELS = {"A_B": "A_vs_B", "A_C": "A_vs_C", "B_C": "B_vs_C"}
 pooled = {}
 for key, pairs in pooled_pairs.items():
     Po, kappa, pabak = cohens_kappa(pairs)
@@ -225,17 +225,17 @@ P_bar, fk, fmk = fleiss_kappa(pooled_fleiss_rows)
 pooled["Fleiss_all3"] = {"Po": P_bar, "kappa": fk, "free_marginal_kappa": fmk, "n_applicable": len(pooled_fleiss_rows)}
 
 print("\n=== (a) Pre-adjudication agreement, 82 overlap units, v2 wording ===\n")
-print(f"{'Code':<26}{'n':>4} {'AliAhmed Po/k/fmk':>26} {'AliEid Po/k/fmk':>26} {'AhmedEid Po/k/fmk':>26} {'Fleiss Po/k/fmk':>26}")
+print(f"{'Code':<26}{'n':>4} {'AAhmed Po/k/fmk':>26} {'AEid Po/k/fmk':>26} {'BEid Po/k/fmk':>26} {'Fleiss Po/k/fmk':>26}")
 for code, res in per_code_results.items():
     def fmt(d):
         k = "UNDEF" if d["kappa"] is None else f"{d['kappa']:.2f}"
         return f"{d['Po']:.2f}/{k}/{d['free_marginal_kappa']:.2f}"
-    print(f"{code:<26}{res['n_applicable']:>4} {fmt(res['Ali_vs_Ahmed']):>26} {fmt(res['Ali_vs_Eid']):>26} "
-          f"{fmt(res['Ahmed_vs_Eid']):>26} {fmt(res['Fleiss_all3']):>26}")
-print(f"\n{'POOLED (all codes)':<26}{pooled['Ali_vs_Ahmed']['n_applicable']:>4} "
-      f"{pooled['Ali_vs_Ahmed']['Po']:.3f}/{pooled['Ali_vs_Ahmed']['kappa']:.3f}/{pooled['Ali_vs_Ahmed']['free_marginal_kappa']:.3f}  "
-      f"{pooled['Ali_vs_Eid']['Po']:.3f}/{pooled['Ali_vs_Eid']['kappa']:.3f}/{pooled['Ali_vs_Eid']['free_marginal_kappa']:.3f}  "
-      f"{pooled['Ahmed_vs_Eid']['Po']:.3f}/{pooled['Ahmed_vs_Eid']['kappa']:.3f}/{pooled['Ahmed_vs_Eid']['free_marginal_kappa']:.3f}  "
+    print(f"{code:<26}{res['n_applicable']:>4} {fmt(res['A_vs_B']):>26} {fmt(res['A_vs_C']):>26} "
+          f"{fmt(res['B_vs_C']):>26} {fmt(res['Fleiss_all3']):>26}")
+print(f"\n{'POOLED (all codes)':<26}{pooled['A_vs_B']['n_applicable']:>4} "
+      f"{pooled['A_vs_B']['Po']:.3f}/{pooled['A_vs_B']['kappa']:.3f}/{pooled['A_vs_B']['free_marginal_kappa']:.3f}  "
+      f"{pooled['A_vs_C']['Po']:.3f}/{pooled['A_vs_C']['kappa']:.3f}/{pooled['A_vs_C']['free_marginal_kappa']:.3f}  "
+      f"{pooled['B_vs_C']['Po']:.3f}/{pooled['B_vs_C']['kappa']:.3f}/{pooled['B_vs_C']['free_marginal_kappa']:.3f}  "
       f"{pooled['Fleiss_all3']['Po']:.3f}/{pooled['Fleiss_all3']['kappa']:.3f}/{pooled['Fleiss_all3']['free_marginal_kappa']:.3f}")
 
 degenerate_codes = [c for c, r in per_code_results.items() if r["Fleiss_all3"]["degenerate"]]
@@ -262,9 +262,9 @@ def majority(a, h, e):
 final_labels = {}   # unit_id -> {code: 'yes'/'no'/'n-a'}
 overlay_majority_count = 0
 overlay_v3_count = 0
-majority_changed_from_ali = 0
+majority_changed_from_A = 0
 
-for uid, rec in ali_v2.items():
+for uid, rec in A_v2.items():
     A, J = rec["A"], rec["J"]
     row = {}
     for code_entry in CODES:
@@ -274,20 +274,20 @@ for uid, rec in ali_v2.items():
             continue
         val = rec[code]   # base: the primary annotator's v2 answer
         if uid in OVERLAP_UNIT_IDS and code != "US_RETENTION":
-            maj = majority(ali_v2[uid][code], ahmed_v2[uid][code], eid_v2[uid][code])
+            maj = majority(A_v2[uid][code], B_v2[uid][code], C_v2[uid][code])
             if maj != val:
-                majority_changed_from_ali += 1
+                majority_changed_from_A += 1
             val = maj
             overlay_majority_count += 1
-        if code == "US_RETENTION" and uid in ali_v3_us_retention:
-            val = ali_v3_us_retention[uid]
+        if code == "US_RETENTION" and uid in A_v3_us_retention:
+            val = A_v3_us_retention[uid]
             overlay_v3_count += 1
         row[code] = val
     final_labels[uid] = row
 
 print(f"\n=== (b) Final label set built: {len(final_labels)} units x {len(CODE_IDS)} codes ===")
 print(f"  majority-vote overlay applied: {overlay_majority_count} (unit,code) cells "
-      f"({majority_changed_from_ali} of which changed the value from Ali's own v2 answer)")
+      f"({majority_changed_from_A} of which changed the value from A's own v2 answer)")
 print(f"  v3 US_RETENTION overlay applied: {overlay_v3_count} (unit,code) cells (all 50 applicable units)")
 
 with open(REPO_ROOT / "analysis" / "phase2_final_labels.json", "w", encoding="utf-8") as f:

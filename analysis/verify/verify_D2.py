@@ -4,9 +4,9 @@ import openpyxl
 from analysis.phase2_harness import build_scored_documents, text_hash
 
 REPO_ROOT = '.'
-ALI_PRIMARY_PATH = 'annotation/annotator_primary_filled_by_prof_Ali.xlsx'
-AHMED_OVERLAP_PATH = 'annotation/annotator_overlap_filled_by_colleague_Ahmed.xlsx'
-EID_OVERLAP_PATH = 'annotation/annotator_overlap_filled_by_colleague_Eid.xlsx'
+A_PRIMARY_PATH = 'annotation/annotator_primary_filled.xlsx'
+B_OVERLAP_PATH = 'annotation/annotator_overlap_filled_B.xlsx'
+C_OVERLAP_PATH = 'annotation/annotator_overlap_filled_C.xlsx'
 
 
 def read_annotation_sheet(path, n_code_cols=11):
@@ -28,15 +28,15 @@ def read_annotation_sheet(path, n_code_cols=11):
     return out
 
 
-ali_v2 = read_annotation_sheet(ALI_PRIMARY_PATH)
-ahmed_v2 = read_annotation_sheet(AHMED_OVERLAP_PATH)
-eid_v2 = read_annotation_sheet(EID_OVERLAP_PATH)
+A_v2 = read_annotation_sheet(A_PRIMARY_PATH)
+B_v2 = read_annotation_sheet(B_OVERLAP_PATH)
+C_v2 = read_annotation_sheet(C_OVERLAP_PATH)
 
 overlap = json.load(open('annotation/overlap_sample.json', encoding='utf-8'))
 overlap_uids = sorted(overlap['sampled_unit_ids'])
 assert len(overlap_uids) == 82
 
-CODES = [c for c in ali_v2[overlap_uids[0]].keys() if c not in ('A', 'J', 'text')]
+CODES = [c for c in A_v2[overlap_uids[0]].keys() if c not in ('A', 'J', 'text')]
 print('codes:', CODES)
 
 
@@ -65,7 +65,7 @@ n_total = n_agree = 0
 n_mod_total = n_mod_agree = 0
 n_other_total = n_other_agree = 0
 for uid in overlap_uids:
-    a_rec, h_rec, e_rec = ali_v2[uid], ahmed_v2[uid], eid_v2[uid]
+    a_rec, h_rec, e_rec = A_v2[uid], B_v2[uid], C_v2[uid]
     tup = uid_to_tuple[uid]
     is_modified = tup in modified_tuples
     for code in CODES:
@@ -93,7 +93,7 @@ code = 'OVER_REQUIREMENT'
 n_pos = n_agree_or = n_total_or = 0
 rows_for_kappa = []
 for uid in overlap_uids:
-    a_rec, h_rec, e_rec = ali_v2[uid], ahmed_v2[uid], eid_v2[uid]
+    a_rec, h_rec, e_rec = A_v2[uid], B_v2[uid], C_v2[uid]
     av, hv, ev = a_rec[code], h_rec[code], e_rec[code]
     if av in ('yes', 'no'):
         n_total_or += 1

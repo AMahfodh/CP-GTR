@@ -215,7 +215,7 @@ about_rows = [
                  "marking_criterion (Decision 2, session_report_2026-09-25c.md). Covers all 50 "
                  "US_RETENTION-applicable units in the full 353 (age < 13, jurisdiction US) -- "
                  "not just the 82-unit overlap sample."),
-    ("Who", "Prof. Ali ONLY. Prof. Ahmed and Prof. Eid are NOT re-asked -- their US_RETENTION "
+    ("Who", "the expert reviewer ONLY. the overlap annotator and the overlap annotator are NOT re-asked -- their US_RETENTION "
             "judgements on the 82-unit overlap remain on record under v2 wording. This is "
             "disclosed, not hidden: agreement for US_RETENTION on the overlap is therefore "
             "measured under v2 wording for all three raters, though it was degenerate anyway (all "
@@ -226,7 +226,7 @@ about_rows = [
                                 "retention period. Evidenced twice, independently: "
                                 "session_report_2026-09-24c.md's Task 2 (9/50, 18%, of applicable "
                                 "documents mention retention/deletion but state no period) and Prof. "
-                                "Eid's note on unit U021 (session_report_2026-09-25b.md), which raised "
+                                "C's note on unit U021 (session_report_2026-09-25b.md), which raised "
                                 "the identical point re: 16 C.F.R. Sec.312.10 independently."),
     ("codebook_v3.json SHA-256 (whole file)", codebook_v3_sha256_wholefile),
     ("codebook_v3.json embedded sha256 field", codebook_v3["sha256"] +
@@ -235,7 +235,7 @@ about_rows = [
     ("Row order", "The same order these 50 units already have in "
                    "phase2_blind_annotation_sheet.csv (seed=2026's shuffle) -- filtered to US_RETENTION-"
                    "applicable rows only, NOT re-shuffled."),
-    ("Blind to prior answer", "Yes, deliberately -- Prof. Ali's own v2-wording answer for this code is "
+    ("Blind to prior answer", "Yes, deliberately -- the expert reviewer's own v2-wording answer for this code is "
                                 "not shown here, to avoid anchoring the re-judgement to the earlier one, "
                                 "matching every other annotation sheet's blindness convention on this "
                                 "project."),

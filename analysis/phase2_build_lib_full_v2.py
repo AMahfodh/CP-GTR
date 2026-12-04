@@ -1,8 +1,8 @@
 """Builds LIB-FULL-v2 in analysis/phase2_library.json: LIB-FULL (31 rules)
-minus the 13 unconditional rules Prof. Ali recommended removing outright
-(annotation/guard_verification_workbook_filled_byAli.xlsx -- 13/13
+minus the 13 unconditional rules the expert reviewer recommended removing outright
+(annotation/guard_verification_workbook_filled.xlsx -- 13/13
 guard_correct=yes, 13/13 recommended_disposition=remove, session_report_2026-
-09-26.md). No new rules are added here -- Ali separately identified 6 of the
+09-26.md). No new rules are added here -- A separately identified 6 of the
 13's underlying BEHAVIOURS (bounded retention, consent withdrawal, no-sale-
 without-opt-in) as legitimate and worth re-deriving from their correct
 citations (GDPR Arts. 5(1)(e)/7(3)/13(2)(a), 16 C.F.R. Sec.312.10, Cal. Civ.
@@ -24,7 +24,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from analysis.phase2_harness import _rows_sha256, PHASE2_LIBRARY_PATH
 
-FILLED_XLSX = REPO_ROOT / "annotation" / "guard_verification_workbook_filled_byAli.xlsx"
+FILLED_XLSX = REPO_ROOT / "annotation" / "guard_verification_workbook_filled.xlsx"
 
 wb = openpyxl.load_workbook(FILLED_XLSX, data_only=True)
 ws = wb["Guard Verification"]
@@ -70,8 +70,8 @@ new_entry = {
     "library_id": "LIB-FULL-v2",
     "sha256": new_sha256,
     "n_rules": len(kept),
-    "membership_source": "EXTERNAL EXPERT REVIEW (Prof. Ali, independent judicial expert) -- "
-                          "annotation/guard_verification_workbook_filled_byAli.xlsx. All 13 "
+    "membership_source": "EXTERNAL EXPERT REVIEW (the expert reviewer, independent judicial expert) -- "
+                          "annotation/guard_verification_workbook_filled.xlsx. All 13 "
                           "unconditional (Phi always-True) rules in LIB-FULL reviewed for a "
                           "derivable context guard; his verdict was NOT 'guard them' but 'remove "
                           "all thirteen' -- their cited UN CRC source provisions do not support "
@@ -79,7 +79,7 @@ new_entry = {
                           "from military-recruitment-age text), so no guard is legitimately "
                           "derivable and attaching one anyway would make an unfaithful rule LOOK "
                           "audited.",
-    "definition": "LIB-FULL (31 rules) minus the 13 unconditional rules Ali recommended removing "
+    "definition": "LIB-FULL (31 rules) minus the 13 unconditional rules A recommended removing "
                   "outright. No replacement rules added -- see this file's own module docstring "
                   "for the separate, out-of-scope rule-authoring task his review also identified "
                   "(6 of the 13 rules' underlying behaviours are legitimate but need re-deriving "
