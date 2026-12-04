@@ -146,7 +146,7 @@ The `release/` folders hold the data and records behind the Scientific Reports p
 |---|---|
 | `release/labels/` | Adjudicated annotation labels per annotation unit (`phase2_final_labels.json`) and the blind annotation sheet that maps unit ids to texts and contexts. |
 | `release/documents/` | The 540 scored documents: 6 arms, 10 prompts, 3 ages, 3 jurisdictions (`phase2_generation_pairs.json`, `phase2_generation.json`). |
-| `release/libraries/` | The frozen rule libraries: the 31-rule and 8-rule libraries (`phase2_library.json`) and the 19-rule and 6-rule certified sub-libraries. |
+| `release/libraries/` | The frozen rule libraries: the 31-rule and 8-rule libraries (`phase2_library.json`) and the 19-rule sub-library (certified terminating) and the 6-rule sub-library (certified terminating and confluent). |
 | `release/admission/` | Per-rule admission outcome for the 200 cached candidates. |
 | `release/codebook/` | The violation codebook (JSON and spreadsheet), with reviewer names removed. |
 | `release/fidelity/` | Fidelity verdict tables for the rule libraries. |
@@ -159,12 +159,18 @@ Library names and the paper:
 |---|---|---|
 | `LIB-FULL` (in `release/libraries/phase2_library.json`) | 31 | The library returned by the original admission run, before the certification fixes. It is the library of the unreviewed arm. |
 | `LIB-FAITHFUL-P-v2` (same file) | 8 | The deployed library. |
-| `release/libraries/scirep_sublibrary_19_full_star.json` | 19 | The 19-rule sub-library certified under the complete criteria. |
-| `release/libraries/scirep_sublibrary_6_faithful_star.json` | 6 | The 6-rule sub-library certified under the complete criteria. |
+| `release/libraries/scirep_sublibrary_19_full_star.json` | 19 | The 19-rule sub-library certified terminating under the complete criteria (confluence left open). |
+| `release/libraries/scirep_sublibrary_6_faithful_star.json` | 6 | The 6-rule sub-library certified terminating and confluent under the complete criteria. |
 
-The per-candidate outcomes of the corrected admission run (24 certified) are in `release/admission/`.
+The per-candidate outcomes of the corrected admission run (24 admitted) are in `release/admission/`.
 The other libraries in `phase2_library.json` are intermediate versions kept for provenance and were not
 part of the reported evaluation.
+
+**Terminology.** As in the paper, a library is *admitted* when it passed the checks of an
+admission run, and *certified* for a property only when it passes, under the complete
+criteria, the checks proved sufficient for that property. The 6-rule sub-library is
+certified terminating and confluent, and the 19-rule sub-library is certified
+terminating. The 31-rule library is admitted but not certified.
 
 Notes on what is not here:
 
